@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأدوات المجانية | Future Doctors — أطباء المستقبل</title>
+<meta name="description" content="أدوات مجانية لطالب الطب والطبيب: اختبار أي مسار يناسبك، حاسبة تكلفة المسار، قائمة تحقق القبول، بنك أسئلة تجريبي، ومخططك الزمني الشخصي. تعمل داخل المتصفح بلا تسجيل.">
+<meta property="og:title" content="الأدوات المجانية | Future Doctors">
+<meta property="og:description" content="اختبر مسارك، احسب تكلفتك، وتابع خطوات قبولك — مجاناً وبلا تسجيل.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><nav class="nav container">
+<a class="brand" href="index.html"><img src="favicon.svg" alt="Future Doctors"><span>Future Doctors<small>أطباء المستقبل • من قبل الطب إلى الزمالة</small></span></a>
+<button class="menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+<div class="nav-links">
+<a href="index.html">الرئيسية</a><a href="pathways.html">المسارات</a><a href="services.html">الخدمات والأسعار</a><a href="guides.html">الأدلة</a><a href="tools.html" class="active">الأدوات</a><a href="faq.html">الأسئلة الشائعة</a><a class="nav-cta" href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">ابدأ من تيليجرام</a>
+</div></nav></header>
+
+<section class="hero" style="padding:40px 0"><div class="container">
+<span class="eyebrow">مجانية — بلا تسجيل — بلا بيانات تُرسل</span>
+<h1>أدوات تساعدك قبل أن تدفع أي شيء</h1>
+<p class="lead">خمس أدوات تعمل داخل متصفحك مباشرة: اختبر مسارك، احسب تكلفتك، تابع أوراقك، اختبر معلوماتك، وخطط لشهورك القادمة. نتائجها تقديرية تساعدك على القرار — وليست وعداً بنتيجة.</p>
+</div></section>
+
+<section><div class="container">
+<div class="tabs" id="tool-tabs">
+<button class="tab-btn active" data-tool="quiz">🧭 اختبار المسار</button>
+<button class="tab-btn" data-tool="calc">💰 حاسبة التكلفة</button>
+<button class="tab-btn" data-tool="checklist">✅ قائمة تحقق القبول</button>
+<button class="tab-btn" data-tool="mcq">📝 بنك الأسئلة</button>
+<button class="tab-btn" data-tool="plan">📅 مخططك الزمني</button>
+</div>
+
+<!-- 1) Pathway quiz -->
+<div class="tool-panel active" id="tool-quiz">
+<div class="card">
+<h2>اختبار "أي مسار يناسبك؟"</h2>
+<p>8 أسئلة قصيرة عن لغتك وميزانيتك ووقتك وهدفك. في النهاية تحصل على ترتيب الدول السبع مع تفسير لكل نتيجة.</p>
+<div id="quiz-box">
+<div class="progress"><i id="quiz-bar" style="width:0%"></i></div>
+<p class="small" id="quiz-count"></p>
+<h3 id="quiz-q"></h3>
+<div id="quiz-opts"></div>
+</div>
+<div id="quiz-result" class="result-box" style="display:none"></div>
+<div class="btn-row" id="quiz-actions" style="display:none">
+<button class="btn ghost" onclick="restartQuiz()">إعادة الاختبار</button>
+<a class="btn" href="pathways.html">اقرأ تفاصيل الدول</a>
+</div>
+</div>
+</div>
+
+<!-- 2) Cost calculator -->
+<div class="tool-panel" id="tool-calc">
+<div class="card">
+<h2>حاسبة تكلفة المسار</h2>
+<p>اختر الدولة وحالتك، واحصل على تقدير بالدولار والجنيه مع تفصيل البنود. سعر الصرف المستخدم: <strong>54 جنيهاً للدولار</strong> (حسب دراسة ديسمبر 2026).</p>
+<label for="calc-country">الدولة المستهدفة</label>
+<select id="calc-country">
+<option value="uk">بريطانيا — PLAB</option>
+<option value="de">ألمانيا — Approbation</option>
+<option value="us">أمريكا — USMLE</option>
+<option value="sa">السعودية / الخليج — SCFHS</option>
+<option value="ie">أيرلندا — PRES</option>
+<option value="ca">كندا — MCCQE</option>
+<option value="au">أستراليا — AMC</option>
+</select>
+<label for="calc-lang">مستوى لغتك الآن</label>
+<select id="calc-lang">
+<option value="ready">جاهزة — لا أحتاج كورس لغة</option>
+<option value="mid">متوسطة — أحتاج كورساً قصيراً</option>
+<option value="zero">مبتدئ — أحتاج كورساً كاملاً</option>
+</select>
+<label for="calc-year">متى تتخرج / تخرجت؟</label>
+<select id="calc-year">
+<option value="student">ما زلت طالباً (أمامي سنة أو أكثر)</option>
+<option value="fresh">تخرجت حديثاً (خلال سنة)</option>
+<option value="exp">طبيب ممارس منذ سنوات</option>
+</select>
+<label><input type="checkbox" id="calc-package" checked> أضف باقة مسار المنصة ($400–900 — نستخدم المتوسط $650 في الحساب)</label>
+<div class="btn-row"><button class="btn" onclick="calcCost()">احسب التكلفة التقديرية</button></div>
+<div id="calc-out" class="result-box" style="display:none"></div>
+<p class="note">الأرقام تقديرية جداً: بنود اللغة والسفر والإقامة تختلف من شخص لآخر، ورسوم الامتحانات الرسمية تتغير — راجع دائماً الموقع الرسمي لكل جهة قبل أي دفع. الرسوم المؤكدة الوحيدة هنا: PLAB 1 ‏£283 وPLAB 2 ‏£1,036 (تحقق من موقع GMC). باقي البنود نطاقات تقديرية لغرض التخطيط فقط.</p>
+</div>
+</div>
+
+<!-- 3) Admission checklist -->
+<div class="tool-panel" id="tool-checklist">
+<div class="card">
+<h2>قائمة تحقق القبول</h2>
+<p>علّم كل خطوة تنجزها — يُحفظ تقدّمك في متصفحك تلقائياً، ويمكنك طباعة القائمة. لا تُرسل أي بيانات لأي خادم.</p>
+<div class="progress"><i id="cl-bar" style="width:0%"></i></div>
+<p class="small" id="cl-count"></p>
+<div id="cl-list"></div>
+<div class="btn-row">
+<button class="btn ghost" onclick="window.print()">🖨️ طباعة القائمة</button>
+<button class="btn ghost" onclick="resetChecklist()">إعادة تعيين</button>
+<a class="btn" href="services.html">تحتاج مساعدة في الأوراق؟ باقة القبول</a>
+</div>
+</div>
+</div>
+
+<!-- 4) MCQ bank -->
+<div class="tool-panel" id="tool-mcq">
+<div class="card">
+<h2>بنك الأسئلة التجريبي — أساسيات طبية</h2>
+<p>10 أسئلة من أساسيات الطب، مع شرح لكل إجابة ودرجتك في النهاية. الهدف أن تختبر نفسك، لا أن تحكم على مستواك من 10 أسئلة.</p>
+<div id="mcq-box">
+<div class="progress"><i id="mcq-bar" style="width:0%"></i></div>
+<p class="small" id="mcq-count"></p>
+<h3 id="mcq-q"></h3>
+<div id="mcq-opts"></div>
+<div id="mcq-explain" class="callout" style="display:none"></div>
+<div class="btn-row"><button class="btn" id="mcq-next" style="display:none" onclick="nextMcq()">السؤال التالي</button></div>
+</div>
+<div id="mcq-result" class="result-box" style="display:none"></div>
+<div class="btn-row" id="mcq-actions" style="display:none">
+<button class="btn ghost" onclick="restartMcq()">إعادة الاختبار</button>
+<a class="btn" href="services.html">كورسات المراجعة</a>
+</div>
+</div>
+</div>
+
+<!-- 5) Personal planner -->
+<div class="tool-panel" id="tool-plan">
+<div class="card">
+<h2>مخططك الزمني الشخصي</h2>
+<p>أدخل سنتك الدراسية الحالية والدولة التي تفكر فيها، واحصل على خطة الشهور القادمة خطوة بخطوة.</p>
+<label for="plan-year">سنتك الدراسية الحالية</label>
+<select id="plan-year">
+<option value="1">السنة الأولى</option>
+<option value="2">السنة الثانية</option>
+<option value="3">السنة الثالثة</option>
+<option value="4">السنة الرابعة</option>
+<option value="5">السنة الخامسة</option>
+<option value="6">السنة السادسة</option>
+<option value="7">سنة الامتياز</option>
+<option value="8">طبيب حديث التخرج</option>
+<option value="9">طبيب ممارس</option>
+</select>
+<label for="plan-country">الدولة التي تفكر فيها</label>
+<select id="plan-country">
+<option value="uk">بريطانيا</option>
+<option value="de">ألمانيا</option>
+<option value="us">أمريكا</option>
+<option value="sa">السعودية / الخليج</option>
+<option value="ie">أيرلندا</option>
+<option value="ca">كندا</option>
+<option value="au">أستراليا</option>
+<option value="none">لم أحدد بعد</option>
+</select>
+<div class="btn-row"><button class="btn" onclick="buildPlan()">أنشئ خطتي</button></div>
+<div id="plan-out" class="result-box" style="display:none"></div>
+</div>
+</div>
+
+</div></section>
+
+<footer><div class="container"><div class="grid">
+<div><h4>Future Doctors</h4><p>منصة خدمية ترافق طالب الطب والطبيب من قبل دخول الكلية حتى الزمالة والعمل في الخارج. مجتمع طبي عربي منذ 2021.</p></div>
+<div><h4>المسارات</h4><p><a href="pathways.html">بريطانيا</a> • <a href="pathways.html">ألمانيا</a> • <a href="pathways.html">أمريكا</a> • <a href="pathways.html">السعودية والخليج</a> • <a href="pathways.html">أيرلندا</a> • <a href="pathways.html">كندا</a> • <a href="pathways.html">أستراليا</a></p></div>
+<div><h4>المنصة</h4><p><a href="services.html">الخدمات والأسعار</a><br><a href="guides.html">الأدلة العملية</a><br><a href="tools.html">الأدوات المجانية</a><br><a href="faq.html">الأسئلة الشائعة</a></p></div>
+<div><h4>تواصل</h4><p>بوت تيليجرام: <a href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">Medical_194_bot@</a><br>آخر تحديث للمحتوى: ديسمبر 2026<br>الأسعار والرسوم تقديرية وتتغير — راجع دائماً الموقع الرسمي لكل جهة.</p></div>
+</div><div class="copyright">© 2026 Future Doctors — أطباء المستقبل. المنصة ليست وكيلاً رسمياً لأي جامعة أو جهة توظيف، ولا تعد بنتائج مضمونة. حماية البيانات وفق القانون المصري رقم 151 لسنة 2020.</div></div></footer>
+<a class="float-wa" href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">💬 اسألنا على تيليجرام</a>
+<script src="app.js"></script>
+<script>
+/* ===== Tabs ===== */
+document.querySelectorAll('#tool-tabs .tab-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#tool-tabs .tab-btn').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');
+    document.querySelectorAll('.tool-panel').forEach(function(p){p.classList.remove('active')});
+    document.getElementById('tool-'+b.dataset.tool).classList.add('active');
+    window.scrollTo({top:document.getElementById('tool-'+b.dataset.tool).offsetTop-90,behavior:'smooth'});
+  });
+});
+
+/* ===== 1) Pathway quiz ===== */
+var QUIZ=[
+ {q:"ما مستوى إنجليزيتك الآن؟",o:[["ممتاز — أتحدث وأكتب بثقة",{uk:3,us:3,ie:3,ca:3,au:3,sa:2,de:1}],["جيد — أفهم وأقرأ لكن المحادثة صعبة",{uk:2,us:2,ie:2,ca:2,au:2,sa:2,de:1}],["ضعيف — أحتاج وقتاً طويلاً لتحسينها",{sa:3,de:2,uk:1,us:0,ie:1,ca:0,au:1}],["لا أتحدث الإنجليزية إطلاقاً",{sa:2,de:1,uk:0,us:0,ie:0,ca:0,au:0}]]},
+ {q:"هل تتحدث الألمانية أو مستعد لتعلمها؟",o:[["أتحدث الألمانية (B1 فأعلى)",{de:4}],["مستعد لتعلمها من الصفر خلال سنة أو سنتين",{de:3}],["لا أريد تعلم لغة جديدة",{uk:2,us:2,sa:2,ie:2,ca:1,au:2,de:-2}],["أفضل الإنجليزية فقط",{uk:2,us:2,ie:2,au:2,ca:1,de:-2}]]},
+ {q:"ما ميزانيتك التقريبية لامتحانات ورسوم المسار؟",o:[["محدودة جداً — أريد الأرخص",{de:3,sa:3,uk:1}],["متوسطة — أستطيع تدبير بضعة آلاف من الدولارات",{uk:2,sa:2,de:2,ie:2}],["جيدة — أستطيع الاستثمار في مسار طويل",{us:3,au:2,ca:2,uk:2}],["لا أعرف بعد",{sa:1,de:1,uk:1}]]},
+ {q:"كم من الوقت تستطيع الانتظار قبل أول وظيفة؟",o:[["أريد الأسرع — خلال سنة إلى سنتين",{sa:3,uk:2,de:2}],["سنتان إلى ثلاث سنوات",{uk:2,de:2,ie:2,au:2}],["أربع سنوات أو أكثر لا مشكلة",{us:3,ca:2,au:2}],["لا يهمني الوقت بقدر جودة التدريب",{us:2,uk:2,ca:2}]]},
+ {q:"ما هدفك النهائي؟",o:[["وظيفة مستقرة براتب جيد بأسرع وقت",{sa:3,uk:2,de:2}],["تدريب وزمالة قوية في تخصص نادر",{us:3,uk:3,ca:2}],["إقامة دائمة وجنسية مستقبلاً",{ca:3,au:3,de:2,uk:1}],["خبرة دولية ثم العودة لبلدي",{uk:2,ie:2,sa:2,us:1}]]},
+ {q:"هل لديك خبرة سريرية أو بحث منشور؟",o:[["نعم — خبرة وبحث منشور",{us:3,ca:2,uk:2,au:2}],["خبرة سريرية فقط",{uk:2,sa:2,de:2,ie:2}],["لا — حديث التخرج",{de:2,sa:2,uk:2,ie:1}],["ما زلت طالباً",{de:2,sa:1,uk:1}]]},
+ {q:"أين تفضل العيش والعمل؟",o:[["أوروبا",{de:3,uk:2,ie:3}],["أمريكا الشمالية",{us:3,ca:3}],["الخليج — قريب من بلدي وثقافتي",{sa:4}],["أستراليا",{au:3}],["لا يهمني المكان بقدر الفرصة",{uk:1,us:1,de:1,sa:1}]]},
+ {q:"ما أكبر عقبة تخشى منها؟",o:[["امتحان صعب ومنافسة عالية",{de:2,sa:2,ie:2}],["تعلم لغة جديدة",{uk:2,us:2,sa:2,ie:2,au:2}],["التكلفة المرتفعة",{de:3,sa:3,uk:1}],["الانتظار الطويل",{sa:3,de:2,uk:2}]]}
+];
+var COUNTRY_NAMES={uk:"بريطانيا",us:"أمريكا",de:"ألمانيا",sa:"السعودية / الخليج",ie:"أيرلندا",ca:"كندا",au:"أستراليا"};
+var COUNTRY_WHY={
+ uk:"مسار واضح ومنظم عبر PLAB وGMC، وعدد كبير من الأطباء الدوليين يسلكونه كل عام (20,060 ترخيصاً في 2025).",
+ us:"أقوى تدريب وزمالة في العالم، لكنه الأطول والأكثر تكلفة ومنافسة — يناسب من لديه وقت وميزانية وخبرة.",
+ de:"تكاليف دراسة وامتحانات أقل نسبياً، وطلب مرتفع على الأطباء (مصر سادساً في طلبات المعادلة بزيادة 88%) — لكن اللغة الألمانية شرط لا بد منه.",
+ sa:"الأسرع إلى وظيفة مستقرة براتب جيد، وبلا حاجز لغوي كبير — يناسب من يريد دخلاً سريعاً وقرباً من الوطن.",
+ ie:"مسار إنجليزي أصغر وأقل ازدحاماً من بريطانيا، وبوابة جيدة للعمل في أوروبا.",
+ ca:"جودة حياة عالية وطريق للإقامة الدائمة، لكن مقاعد الإقامة للأطباء الدوليين محدودة ومنافسة.",
+ au:"رواتب جيدة وجودة حياة، لكن المسار طويل ويتطلب تخطيطاً مبكراً لامتحانات AMC."};
+var qi=0, scores={uk:0,us:0,de:0,sa:0,ie:0,ca:0,au:0};
+function renderQuiz(){
+  var item=QUIZ[qi];
+  document.getElementById('quiz-count').textContent="السؤال "+(qi+1)+" من "+QUIZ.length;
+  document.getElementById('quiz-bar').style.width=Math.round(qi/QUIZ.length*100)+"%";
+  document.getElementById('quiz-q').textContent=item.q;
+  var box=document.getElementById('quiz-opts'); box.innerHTML="";
+  item.o.forEach(function(opt){
+    var b=document.createElement('button'); b.className='quiz-opt'; b.textContent=opt[0];
+    b.onclick=function(){ Object.keys(opt[1]).forEach(function(k){scores[k]+=opt[1][k]}); qi++; if(qi<QUIZ.length){renderQuiz()} else {showQuizResult()} };
+    box.appendChild(b);
+  });
+}
+function showQuizResult(){
+  document.getElementById('quiz-box').style.display='none';
+  var ranked=Object.keys(scores).sort(function(a,b){return scores[b]-scores[a]});
+  var html="<h3>نتيجتك: ترتيب الدول الأنسب لك</h3><p>هذا الترتيب مبني على إجاباتك فقط، وهو نقطة بداية للتفكير — وليس قراراً نهائياً ولا وعداً بالقبول.</p><ol>";
+  ranked.slice(0,3).forEach(function(k,i){ html+="<li><strong>"+(i+1)+". "+COUNTRY_NAMES[k]+"</strong> — "+COUNTRY_WHY[k]+"</li>"; });
+  html+="</ol><p class='small'>باقي الترتيب: "+ranked.slice(3).map(function(k){return COUNTRY_NAMES[k]}).join(" ← ")+"</p>";
+  html+="<p>الخطوة التالية: اقرأ تفاصيل أول دولتين في <a href='pathways.html'>صفحة المسارات</a>، أو احجز <a href='services.html'>استشارة مسار فردية</a> لتقييم حالتك بدقة.</p>";
+  var r=document.getElementById('quiz-result'); r.innerHTML=html; r.style.display='block';
+  document.getElementById('quiz-actions').style.display='flex';
+}
+function restartQuiz(){ qi=0; scores={uk:0,us:0,de:0,sa:0,ie:0,ca:0,au:0}; document.getElementById('quiz-box').style.display='block'; document.getElementById('quiz-result').style.display='none'; document.getElementById('quiz-actions').style.display='none'; renderQuiz(); }
+renderQuiz();
+
+/* ===== 2) Cost calculator ===== */
+var RATE=54;
+var COSTS={
+ uk:{name:"بريطانيا — PLAB",items:[["رسوم PLAB 1 (مؤكدة — تحقق من GMC)","£283 ≈ $360"],["رسوم PLAB 2 (مؤكدة — تحقق من GMC)","£1,036 ≈ $1,320"],["امتحان لغة إنجليزية (IELTS/OET) — تقدير","$250"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة لامتحان PLAB 2 في بريطانيا — تقدير","$1,500"]],base:3630},
+ de:{name:"ألمانيا — Approbation",items:[["كورس لغة ألمانية حتى B2 — تقدير","$1,500"],["كورس لغة طبية C1 + امتحان FSP — تقدير","$1,000"],["توثيق وترجمة أوراق — تقدير","$250"],["سفر وإقامة أولية — تقدير","$1,200"]],base:3950},
+ us:{name:"أمريكا — USMLE",items:[["امتحانات USMLE (Step 1 + Step 2 CK) — تحقق من موقع ECFMG/FSMB","$2,500"],["امتحان لغة/تقييم — تقدير","$200"],["توثيق وترجمة أوراق — تقدير","$250"],["سفر لتدريب سريري اختياري — تقدير","$2,000"]],base:4950},
+ sa:{name:"السعودية / الخليج — SCFHS",items:[["التصنيف المهني وامتحان الترخيص — تحقق من موقع SCFHS","$400"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة أولية — تقدير","$800"]],base:1400},
+ ie:{name:"أيرلندا — PRES",items:[["امتحان PRES — تحقق من موقع المجلس الطبي الأيرلندي","$1,200"],["امتحان لغة إنجليزية — تقدير","$250"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة — تقدير","$1,200"]],base:2850},
+ ca:{name:"كندا — MCCQE",items:[["امتحانات MCCQE — تحقق من موقع MCC","$2,000"],["تقييم الشهادات — تقدير","$400"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة — تقدير","$1,500"]],base:4100},
+ au:{name:"أستراليا — AMC",items:[["امتحانات AMC — تحقق من موقع AMC","$3,000"],["امتحان لغة إنجليزية — تقدير","$250"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة — تقدير","$2,000"]],base:5450}
+};
+function calcCost(){
+  var c=document.getElementById('calc-country').value;
+  var lang=document.getElementById('calc-lang').value;
+  var yr=document.getElementById('calc-year').value;
+  var pkg=document.getElementById('calc-package').checked;
+  var d=COSTS[c]; var total=0; var html="<h3>التكلفة التقديرية — "+d.name+"</h3><table><tr><th>البند</th><th>التكلفة</th></tr>";
+  d.items.forEach(function(it){ html+="<tr><td>"+it[0]+"</td><td>"+it[1]+"</td></tr>"; });
+  total=d.base;
+  var langCost= lang==="ready"?0:(lang==="mid"?400:1200);
+  if(langCost>0){ html+="<tr><td>كورس لغة إضافي حسب مستواك — تقدير</td><td>$"+langCost.toLocaleString()+"</td></tr>"; total+=langCost; }
+  if(pkg){ html+="<tr><td>باقة مسار المنصة (متوسط $650 من نطاق $400–900)</td><td>$650</td></tr>"; total+=650; }
+  var egp=total*RATE;
+  html+="</table><p style='margin-top:12px'><strong>الإجمالي التقديري: $"+total.toLocaleString()+" ≈ "+egp.toLocaleString()+" جنيه</strong> (بسعر 54 جنيهاً للدولار).</p>";
+  if(yr==="student"){ html+="<p>بما أنك ما زلت طالباً: يمكنك توزيع هذه التكلفة على سنوات دراستك — ابدأ باللغة الآن، فهي أرخص بند وأطولها أثراً.</p>"; }
+  html+="<p class='note'>هذا تقدير للتخطيط فقط وليس عرض سعر. رسوم الامتحانات الرسمية تُدفع للجهات الرسمية مباشرة وتتغير — تحقق من مواقعها قبل الدفع. باقة المنصة لا تشمل رسوم الامتحانات الرسمية.</p>";
+  var out=document.getElementById('calc-out'); out.innerHTML=html; out.style.display='block';
+}
+
+/* ===== 3) Checklist ===== */
+var CL_ITEMS=[
+ ["جواز سفر سارٍ لمدة لا تقل عن سنة", "قبل الطب"],
+ ["شهادة الثانوية العامة (أصل + صور)", "قبل الطب"],
+ ["توثيق الشهادة من الخارجية والتعليم", "قبل الطب"],
+ ["ترجمة معتمدة للشهادات عند الحاجة", "قبل الطب"],
+ ["اختيار 3 جامعات مناسبة ومقارنتها", "قبل الطب"],
+ ["التقديم عبر المنصة الرسمية للوافدين", "قبل الطب"],
+ ["دفع رسوم التقديم والاحتفاظ بالإيصال", "قبل الطب"],
+ ["استلام خطاب القبول", "قبل الطب"],
+ ["التقديم على التأشيرة الدراسية", "قبل الطب"],
+ ["ترتيب السكن قبل السفر", "قبل الطب"],
+ ["حجز تذكرة السفر وتأكيد موعد الوصول", "قبل الطب"],
+ ["صور شخصية + نسخ من كل الأوراق", "قبل الطب"],
+ ["التسجيل في الكلية واستلام البطاقة الجامعية", "بعد الوصول"],
+ ["فتح حساب بنكي أو ترتيب وسيلة دفع", "بعد الوصول"],
+ ["التسجيل في التأمين الصحي إن وجد", "بعد الوصول"],
+ ["الانضمام لقناة الدفعة وبوت المنصة", "بعد الوصول"]
+];
+function renderChecklist(){
+  var saved={}; try{ saved=JSON.parse(localStorage.getItem('fd-checklist')||'{}'); }catch(e){}
+  var box=document.getElementById('cl-list'); box.innerHTML="";
+  CL_ITEMS.forEach(function(it,i){
+    var label=document.createElement('label'); label.className='check'+(saved[i]?' done':'');
+    var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!saved[i];
+    cb.onchange=function(){ saved[i]=cb.checked; try{localStorage.setItem('fd-checklist',JSON.stringify(saved));}catch(e){} label.classList.toggle('done',cb.checked); updateClCount(); };
+    var sp=document.createElement('span'); sp.innerHTML="<strong>"+it[0]+"</strong> <span class='tag'>"+it[1]+"</span>";
+    label.appendChild(cb); label.appendChild(sp); box.appendChild(label);
+  });
+  updateClCount();
+}
+function updateClCount(){
+  var total=CL_ITEMS.length, done=0;
+  try{ var s=JSON.parse(localStorage.getItem('fd-checklist')||'{}'); Object.keys(s).forEach(function(k){ if(s[k]) done++; }); }catch(e){}
+  document.getElementById('cl-count').textContent="أنجزت "+done+" من "+total+" خطوة ("+Math.round(done/total*100)+"%)";
+  document.getElementById('cl-bar').style.width=Math.round(done/total*100)+"%";
+}
+function resetChecklist(){ try{localStorage.removeItem('fd-checklist');}catch(e){} renderChecklist(); }
+renderChecklist();
+
+/* ===== 4) MCQ bank ===== */
+var MCQ=[
+ {q:"أي مما يلي هو العرض الأكثر شيوعاً لاحتشاء عضلة القلب الحاد؟",o:["ألم صدري ضاغط ينتشر للذراع اليسرى","ألم حاد في أسفل البطن","صداع مفاجئ شديد","ألم في المفاصل"],a:0,ex:"الألم الصدري الضاغط خلف عظم القص، المنتشر للذراع اليسرى أو الفك، هو العرض الكلاسيكي. قد يصاحبه تعرق وغثيان وضيق نفس."},
+ {q:"ما هو المضاد الحيوي الأول لعلاج الالتهاب الرئوي المكتسب من المجتمع عند مريض سليم سابقاً؟",o:["فانكومايسين","أموكسيسيلين أو ماكروليد حسب الدليل المحلي","ميترونيدازول وحده","أسيكلوفير"],a:1,ex:"العلاج الأول عادة أموكسيسيلين أو ماكروليد (مثل كلاريثرومايسين) حسب الدليل المحلي وعوامل الخطر — والفانكومايسين ليس علاجاً أولياً هنا."},
+ {q:"أي تحليل هو الأدق لتشخيص داء السكري من النوع الثاني؟",o:["سكر عشوائي مرة واحدة","HbA1c ≥ 6.5% مع تأكيد","سكر البول","الكوليسترول"],a:1,ex:"HbA1c بنسبة 6.5% أو أكثر (مع تأكيد بإعادة التحليل عند غياب أعراض واضحة) من معايير التشخيص المعتمدة."},
+ {q:"ما هو أول إجراء في التعامل مع مريض فاقد للوعي ولا يتنفس؟",o:["إعطاء سوائل وريدية","بدء الإنعاش القلبي الرئوي CPR والاتصال بالطوارئ","قياس السكر أولاً","نقله للمستشفى دون تدخل"],a:1,ex:"في توقف التنفس والدورة: ابدأ الضغطات الصدرية فوراً واطلب المساعدة/الإسعاف — كل دقيقة تأخير تقلل فرص النجاة."},
+ {q:"أي دواء يُستخدم كخط أول لعلاج ارتفاع ضغط الدم عند مريض سكري؟",o:["مثبط ACE (مثل راميبريل)","حاصرات بيتا وحدها","مدر بول فقط دائماً","موسع أوعية فقط"],a:0,ex:"مثبطات ACE هي الخيار الأول عادة عند مرضى السكري لارتفاع الضغط، لفوائدها في حماية الكلى — حسب الدليل وحالة المريض."},
+ {q:"ما هو السبب الأكثر شيوعاً لنزيف الجهاز الهضمي العلوي؟",o:["سرطان المعدة","القرحة الهضمية (المعدة أو الاثني عشر)","البواسير","التهاب القولون"],a:1,ex:"القرحة الهضمية هي السبب الأكثر شيوعاً لنزيف الجهاز الهضمي العلوي، وغالباً ترتبط بعدوى H. pylori أو مضادات الالتهاب غير الستيرويدية."},
+ {q:"أي مما يلي يشير إلى التهاب الزائدة الدودية الحاد؟",o:["ألم يبدأ حول السرة ثم ينتقل للربع السفلي الأيمن","ألم في الربع العلوي الأيسر","ألم يتحسن بالأكل","ألم في الظهر فقط"],a:0,ex:"الألم الذي يبدأ حول السرة ثم ينتقل ويستقر في الربع السفلي الأيمن (نقطة ماكبرني) مع فقدان شهية وغثيان هو النمط الكلاسيكي."},
+ {q:"ما هو العلاج الأولي لصدمة الحساسية (Anaphylaxis)؟",o:["مضاد هيستامين فموي","أدرينالين عضلي فوراً","كورتيزون وريدي فقط","أكسجين فقط"],a:1,ex:"الأدرينالين العضلي هو العلاج المنقذ للحياة في صدمة الحساسية ويُعطى فوراً دون انتظار — مضادات الهيستامين والكورتيزون علاجات مساعدة لا بديل عنها."},
+ {q:"أي مما يلي من علامات الجفاف الشديد عند الطفل؟",o:["دموع غزيرة","عيون غائرة وجفاف الفم وقلة البول","زيادة التبول","نشاط زائد"],a:1,ex:"العيون الغائرة وجفاف الأغشية المخاطية وقلة البول والخمول من علامات الجفاف الشديد الذي يحتاج تعويض سوائل عاجلاً."},
+ {q:"ما هو الفحص الأولي الأفضل للاشتباه في جلطة وريدية عميقة DVT؟",o:["أشعة سينية عادية","دوبلر (موجات فوق صوتية) للأوردة","تخطيط القلب","تحليل البول"],a:1,ex:"الدوبلر (الموجات فوق الصوتية) للأوردة هو الفحص الأولي المفضل للاشتباه في DVT — غير جراحي ومتاح وسريع."}
+];
+var mi=0, mscore=0, manswered=false;
+function renderMcq(){
+  manswered=false;
+  var item=MCQ[mi];
+  document.getElementById('mcq-count').textContent="السؤال "+(mi+1)+" من "+MCQ.length;
+  document.getElementById('mcq-bar').style.width=Math.round(mi/MCQ.length*100)+"%";
+  document.getElementById('mcq-q').textContent=item.q;
+  document.getElementById('mcq-explain').style.display='none';
+  document.getElementById('mcq-next').style.display='none';
+  var box=document.getElementById('mcq-opts'); box.innerHTML="";
+  item.o.forEach(function(opt,i){
+    var b=document.createElement('button'); b.className='quiz-opt'; b.textContent=opt;
+    b.onclick=function(){
+      if(manswered) return; manswered=true;
+      box.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true});
+      if(i===item.a){ b.classList.add('correct'); mscore++; } else { b.classList.add('wrong'); box.children[item.a].classList.add('correct'); }
+      var ex=document.getElementById('mcq-explain'); ex.innerHTML="<strong>الشرح:</strong> "+item.ex; ex.style.display='block';
+      document.getElementById('mcq-next').textContent = mi===MCQ.length-1 ? "عرض النتيجة" : "السؤال التالي";
+      document.getElementById('mcq-next').style.display='inline-block';
+    };
+    box.appendChild(b);
+  });
+}
+function nextMcq(){
+  mi++;
+  if(mi<MCQ.length){ renderMcq(); } else {
+    document.getElementById('mcq-box').style.display='none';
+    var pct=Math.round(mscore/MCQ.length*100);
+    var msg = pct>=80 ? "ممتاز — أساسك قوي، حافظ على المراجعة المنتظمة." : pct>=50 ? "جيد — راجع الشروحات، وركّز على المواضيع التي أخطأت فيها." : "بداية جيدة — هذه الأسئلة أساسية، والمراجعة المنظمة سترفع مستواك بسرعة.";
+    var r=document.getElementById('mcq-result');
+    r.innerHTML="<h3>نتيجتك: "+mscore+" من "+MCQ.length+" ("+pct+"%)</h3><p>"+msg+"</p><p>هذه عينة صغيرة من 10 أسئلة فقط. للتدريب الجاد: <a href='services.html'>كورسات المراجعة</a> وبنوك الأسئلة في العضوية.</p>";
+    r.style.display='block';
+    document.getElementById('mcq-actions').style.display='flex';
+  }
+}
+function restartMcq(){ mi=0; mscore=0; document.getElementById('mcq-box').style.display='block'; document.getElementById('mcq-result').style.display='none'; document.getElementById('mcq-actions').style.display='none'; renderMcq(); }
+renderMcq();
+
+/* ===== 5) Personal planner ===== */
+var PLAN_COUNTRY={
+ uk:{name:"بريطانيا",steps:["ابدأ الإنجليزية الطبية (IELTS/OET) — هدف 7.0 في IELTS أو B في OET","راجع أساسيات الطب السريري استعداداً لـ PLAB 1","قدّم على PLAB 1 بعد التخرج، ثم PLAB 2 في بريطانيا","سجّل في GMC وقدّم على وظائف المستشفيات"]},
+ de:{name:"ألمانيا",steps:["ابدأ الألمانية الآن — هدف B2 ثم C1 طبي","تابع أخبار الاعتراف بشهادتك وإجراءات Approbation","اجتز امتحان اللغة الطبية FSP","قدّم على وظائف المستشفيات الألمانية"]},
+ us:{name:"أمريكا",steps:["ابدأ التحضير لـ USMLE Step 1 من سنوات الدراسة","خطط لتدريب سريري (Electives) في أمريكا إن أمكن","اجتز Step 2 CK وحصل على شهادة ECFMG","قدّم على الإقامة عبر Match"]},
+ sa:{name:"السعودية / الخليج",steps:["أنهِ الامتياز بتميز واجمع شهادات خبرة","قدّم على التصنيف المهني لدى SCFHS","اجتز امتحان الترخيص","قدّم على الوظائف عبر جهات توظيف مرخّصة"]},
+ ie:{name:"أيرلندا",steps:["قوِّ إنجليزيتك واجمع خبرة سريرية","جهّز أوراقك للتسجيل في المجلس الطبي الأيرلندي","اجتز امتحان PRES","قدّم على وظائف المستشفيات الأيرلندية"]},
+ ca:{name:"كندا",steps:["ابدأ التحضير لامتحانات MCCQE مبكراً","قيّم شهادتك عبر الجهات الكندية المعتمدة","ابحث عن فرص التدريب والإقامة مبكراً","خطط لبدائل واقعية — المنافسة على مقاعد الإقامة عالية"]},
+ au:{name:"أستراليا",steps:["قوِّ إنجليزيتك واجمع خبرة سريرية","جهّز نفسك لامتحانات AMC","خطط للسفر والإقامة أثناء الامتحانات","قدّم على التسجيل والوظائف بعد النجاح"]}
+};
+function buildPlan(){
+  var y=parseInt(document.getElementById('plan-year').value,10);
+  var c=document.getElementById('plan-country').value;
+  var html="<h3>خطتك الشخصية</h3>";
+  var base=[];
+  if(y<=2){ base=["الشهر 1–2: ثبّت أساسيات التشريح والفيسيولوجي، وانضم لمجتمع دفعتك","الشهر 3–4: ابدأ الإنجليزية الطبية 30 دقيقة يومياً","الشهر 5–6: جرّب أول نشاط بحثي صغير أو نادٍ علمي","الشهر 7–12: راجع بانتظام ببنك أسئلة، وحدّد دولتك المستهدفة بنهاية السنة"]; }
+  else if(y<=4){ base=["الشهر 1: قيّم مستواك ببنك الأسئلة التجريبي وحدّد نقاط ضعفك","الشهر 2–4: كورس مراجعة مركّز + بدء لغة الدولة المستهدفة بجدية","الشهر 5–8: أول مشروع بحثي أو نشاط تطوعي سريري","الشهر 9–12: خطة مذاكرة لامتحان المعادلة المستهدف، وحدّد موعداً تقريبياً له"]; }
+  else if(y<=6){ base=["الشهر 1–2: ثبّت مهارات OSCE والفحص السريري","الشهر 3–6: لغة الدولة المستهدفة بشكل مكثف + مراجعة سريرية","الشهر 7–9: ابدأ إجراءات التوثيق والأوراق","الشهر 10–12: سجّل في امتحان المعادلة أو حدّد موعده"]; }
+  else if(y===7){ base=["الشهر 1–3: استفد من الامتياز في بناء خبرة سريرية قوية","الشهر 4–6: أكمل اللغة وقدّم على امتحان المعادلة","الشهر 7–9: جهّز السيرة الذاتية وخطاب التقديم","الشهر 10–12: قدّم على الامتحان أو الوظيفة حسب دولتك"]; }
+  else { base=["الشهر 1: قيّم حالتك كاملة (شهادة، لغة، ميزانية) — استشارة مسار تساعدك","الشهر 2–4: ابدأ أو أكمل اللغة وخطوات التوثيق","الشهر 5–8: مذاكرة مركّزة لامتحان المعادلة","الشهر 9–12: قدّم على الامتحان ثم على الوظائف"]; }
+  html+="<ol>"; base.forEach(function(s){ html+="<li>"+s+"</li>"; }); html+="</ol>";
+  if(c!=="none"){
+    html+="<h4>خطوات مسار "+PLAN_COUNTRY[c].name+" (بالترتيب)</h4><ol>";
+    PLAN_COUNTRY[c].steps.forEach(function(s){ html+="<li>"+s+"</li>"; });
+    html+="</ol>";
+  } else {
+    html+="<p>لم تحدد دولتك بعد؟ جرّب <strong>اختبار المسار</strong> في أعلى هذه الصفحة، أو اقرأ <a href='pathways.html'>مقارنة الدول</a>.</p>";
+  }
+  html+="<p class='note'>هذه خطة عامة للتوجيه، عدّلها حسب ظروفك. للمتابعة الشخصية: <a href='services.html'>باقة مسار دولة واحدة</a> أو <a href='services.html'>استشارة فردية</a>.</p>";
+  var out=document.getElementById('plan-out'); out.innerHTML=html; out.style.display='block';
+}
+</script>
+</body>
+</html>
