@@ -7,6 +7,9 @@
 <meta name="description" content="أدوات مجانية لطالب الطب والطبيب: اختبار أي مسار يناسبك، حاسبة تكلفة المسار، قائمة تحقق القبول، بنك أسئلة تجريبي، ومخططك الزمني الشخصي. تعمل داخل المتصفح بلا تسجيل.">
 <meta property="og:title" content="الأدوات المجانية | Future Doctors">
 <meta property="og:description" content="اختبر مسارك، احسب تكلفتك، وتابع خطوات قبولك — مجاناً وبلا تسجيل.">
+<link rel="canonical" href="https://nawafsafin-bit.github.io/future-doctors-platform/tools.html">
+<meta name="theme-color" content="#0E2A47">
+<meta property="og:image" content="https://nawafsafin-bit.github.io/future-doctors-platform/favicon.svg">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,7 +89,7 @@
 <label><input type="checkbox" id="calc-package" checked> أضف باقة مسار المنصة ($400–900 — نستخدم المتوسط $650 في الحساب)</label>
 <div class="btn-row"><button class="btn" onclick="calcCost()">احسب التكلفة التقديرية</button></div>
 <div id="calc-out" class="result-box" style="display:none"></div>
-<p class="note">الأرقام تقديرية جداً: بنود اللغة والسفر والإقامة تختلف من شخص لآخر، ورسوم الامتحانات الرسمية تتغير — راجع دائماً الموقع الرسمي لكل جهة قبل أي دفع. الرسوم المؤكدة الوحيدة هنا: PLAB 1 ‏£283 وPLAB 2 ‏£1,036 (تحقق من موقع GMC). باقي البنود نطاقات تقديرية لغرض التخطيط فقط.</p>
+<p class="note">الأرقام تقديرية جداً: بنود اللغة والسفر والإقامة تختلف من شخص لآخر، ورسوم الامتحانات الرسمية تتغير — راجع دائماً الموقع الرسمي لكل جهة قبل أي دفع. الرسوم المؤكدة هنا: PLAB 1 ‏£283 وPLAB 2 ‏£1,036 (من 1 أبريل 2026، تحقق من موقع GMC)، وUSMLE Step 1 ‏$905 وStep 2 CK ‏$930 شاملة رسم المنطقة خارج أمريكا وكندا (usmle.org). باقي البنود نطاقات تقديرية لغرض التخطيط فقط، وبنود اللغة تُحسب حسب مستواك — فمن لغته جاهزة لا يدفع كورس لغة.</p>
 </div>
 </div>
 
@@ -165,7 +168,7 @@
 <footer><div class="container"><div class="grid">
 <div><h4>Future Doctors</h4><p>منصة خدمية ترافق طالب الطب والطبيب من قبل دخول الكلية حتى الزمالة والعمل في الخارج. مجتمع طبي عربي منذ 2021.</p></div>
 <div><h4>المسارات</h4><p><a href="pathways.html">بريطانيا</a> • <a href="pathways.html">ألمانيا</a> • <a href="pathways.html">أمريكا</a> • <a href="pathways.html">السعودية والخليج</a> • <a href="pathways.html">أيرلندا</a> • <a href="pathways.html">كندا</a> • <a href="pathways.html">أستراليا</a></p></div>
-<div><h4>المنصة</h4><p><a href="services.html">الخدمات والأسعار</a><br><a href="guides.html">الأدلة العملية</a><br><a href="tools.html">الأدوات المجانية</a><br><a href="faq.html">الأسئلة الشائعة</a></p></div>
+<div><h4>المنصة</h4><p><a href="services.html">الخدمات والأسعار</a><br><a href="guides.html">الأدلة العملية</a><br><a href="tools.html">الأدوات المجانية</a><br><a href="faq.html">الأسئلة الشائعة</a><br><a href="admin.html">لوحة المالك</a></p></div>
 <div><h4>تواصل</h4><p>بوت تيليجرام: <a href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">Medical_194_bot@</a><br>آخر تحديث للمحتوى: ديسمبر 2026<br>الأسعار والرسوم تقديرية وتتغير — راجع دائماً الموقع الرسمي لكل جهة.</p></div>
 </div><div class="copyright">© 2026 Future Doctors — أطباء المستقبل. المنصة ليست وكيلاً رسمياً لأي جامعة أو جهة توظيف، ولا تعد بنتائج مضمونة. حماية البيانات وفق القانون المصري رقم 151 لسنة 2020.</div></div></footer>
 <a class="float-wa" href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">💬 اسألنا على تيليجرام</a>
@@ -224,6 +227,7 @@ function showQuizResult(){
   html+="<p>الخطوة التالية: اقرأ تفاصيل أول دولتين في <a href='pathways.html'>صفحة المسارات</a>، أو احجز <a href='services.html'>استشارة مسار فردية</a> لتقييم حالتك بدقة.</p>";
   var r=document.getElementById('quiz-result'); r.innerHTML=html; r.style.display='block';
   document.getElementById('quiz-actions').style.display='flex';
+  if(window.fdCount) window.fdCount('fd-usage-quiz');
 }
 function restartQuiz(){ qi=0; scores={uk:0,us:0,de:0,sa:0,ie:0,ca:0,au:0}; document.getElementById('quiz-box').style.display='block'; document.getElementById('quiz-result').style.display='none'; document.getElementById('quiz-actions').style.display='none'; renderQuiz(); }
 renderQuiz();
@@ -231,30 +235,43 @@ renderQuiz();
 /* ===== 2) Cost calculator ===== */
 var RATE=54;
 var COSTS={
- uk:{name:"بريطانيا — PLAB",items:[["رسوم PLAB 1 (مؤكدة — تحقق من GMC)","£283 ≈ $360"],["رسوم PLAB 2 (مؤكدة — تحقق من GMC)","£1,036 ≈ $1,320"],["امتحان لغة إنجليزية (IELTS/OET) — تقدير","$250"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة لامتحان PLAB 2 في بريطانيا — تقدير","$1,500"]],base:3630},
- de:{name:"ألمانيا — Approbation",items:[["كورس لغة ألمانية حتى B2 — تقدير","$1,500"],["كورس لغة طبية C1 + امتحان FSP — تقدير","$1,000"],["توثيق وترجمة أوراق — تقدير","$250"],["سفر وإقامة أولية — تقدير","$1,200"]],base:3950},
- us:{name:"أمريكا — USMLE",items:[["امتحانات USMLE (Step 1 + Step 2 CK) — تحقق من موقع ECFMG/FSMB","$2,500"],["امتحان لغة/تقييم — تقدير","$200"],["توثيق وترجمة أوراق — تقدير","$250"],["سفر لتدريب سريري اختياري — تقدير","$2,000"]],base:4950},
- sa:{name:"السعودية / الخليج — SCFHS",items:[["التصنيف المهني وامتحان الترخيص — تحقق من موقع SCFHS","$400"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة أولية — تقدير","$800"]],base:1400},
- ie:{name:"أيرلندا — PRES",items:[["امتحان PRES — تحقق من موقع المجلس الطبي الأيرلندي","$1,200"],["امتحان لغة إنجليزية — تقدير","$250"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة — تقدير","$1,200"]],base:2850},
- ca:{name:"كندا — MCCQE",items:[["امتحانات MCCQE — تحقق من موقع MCC","$2,000"],["تقييم الشهادات — تقدير","$400"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة — تقدير","$1,500"]],base:4100},
- au:{name:"أستراليا — AMC",items:[["امتحانات AMC — تحقق من موقع AMC","$3,000"],["امتحان لغة إنجليزية — تقدير","$250"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة — تقدير","$2,000"]],base:5450}
+ uk:{name:"بريطانيا — PLAB",
+   base:[["رسوم PLAB 1 — ‏£283 (من 1 أبريل 2026، تحقق من GMC)","$360"],["رسوم PLAB 2 — ‏£1,036 (من 1 أبريل 2026، تحقق من GMC)","$1,320"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة لامتحان PLAB 2 في بريطانيا — تقدير","$1,500"]],baseTotal:3380,
+   lang:{ready:[["امتحان اللغة IELTS أو OET (مطلوب حتى لو كان مستواك جاهزاً) — تقدير",250]],mid:[["امتحان اللغة IELTS أو OET — تقدير",250],["كورس إنجليزية قصير — تقدير",400]],zero:[["امتحان اللغة IELTS أو OET — تقدير",250],["كورس إنجليزية كامل — تقدير",1200]]}},
+ de:{name:"ألمانيا — Approbation",
+   base:[["توثيق وترجمة أوراق — تقدير","$250"],["سفر وإقامة أولية — تقدير","$1,200"]],baseTotal:1450,
+   lang:{ready:[["امتحان اللغة الطبية FSP (الرسوم حسب الولاية €400–€650) — تقدير",500]],mid:[["امتحان اللغة الطبية FSP — تقدير",500],["كورس ألمانية تكميلي حتى B2 — تقدير",400]],zero:[["كورس ألمانية حتى B2 — تقدير",1500],["لغة طبية C1 + امتحان FSP — تقدير",1000]]}},
+ us:{name:"أمريكا — USMLE",
+   base:[["USMLE Step 1 — ‏$695 + رسم منطقة $210 خارج أمريكا وكندا (مؤكد من usmle.org)","$905"],["USMLE Step 2 CK — ‏$695 + رسم منطقة $235 (مؤكد من usmle.org)","$930"],["توثيق وترجمة أوراق — تقدير","$250"],["سفر لتدريب سريري اختياري — تقدير","$2,000"]],baseTotal:4085,
+   lang:{ready:[["امتحان OET Medicine (مطلوب لمسارات ECFMG) — تقدير",200]],mid:[["امتحان OET Medicine — تقدير",200],["كورس إنجليزية قصير — تقدير",400]],zero:[["امتحان OET Medicine — تقدير",200],["كورس إنجليزية كامل — تقدير",1200]]}},
+ sa:{name:"السعودية / الخليج — SCFHS",
+   base:[["التصنيف المهني + التسجيل (ممارس عام ≈ 1,420 ر.س حسب جدول SCFHS 2024 — تحقق)","$400"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة أولية — تقدير","$800"]],baseTotal:1400,
+   lang:{ready:[],mid:[["كورس إنجليزية طبية قصير — تقدير",200]],zero:[["كورس إنجليزية كامل — تقدير",600]]}},
+ ie:{name:"أيرلندا — PRES",
+   base:[["امتحان PRES (المستويان 2 و3 — تحقق من موقع المجلس الطبي الأيرلندي)","$1,200"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة — تقدير","$1,200"]],baseTotal:2600,
+   lang:{ready:[["امتحان اللغة IELTS أو OET — تقدير",250]],mid:[["امتحان اللغة — تقدير",250],["كورس إنجليزية قصير — تقدير",400]],zero:[["امتحان اللغة — تقدير",250],["كورس إنجليزية كامل — تقدير",1200]]}},
+ ca:{name:"كندا — MCCQE",
+   base:[["امتحان MCCQE — تحقق من موقع MCC","$2,000"],["امتحان NAC للمهارات السريرية (مطلوب للتقديم عبر CaRMS — رسم منقول عن MCC، تحقق)","$3,320"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة — تقدير","$1,500"]],baseTotal:7020,
+   lang:{ready:[["امتحان اللغة — تقدير",200]],mid:[["امتحان اللغة — تقدير",200],["كورس إنجليزية قصير — تقدير",400]],zero:[["امتحان اللغة — تقدير",200],["كورس إنجليزية كامل — تقدير",1200]]}},
+ au:{name:"أستراليا — AMC",
+   base:[["امتحانات AMC (النظري + السريري — بالدولار الأسترالي، تحقق من موقع AMC)","$3,000"],["توثيق وترجمة أوراق — تقدير","$200"],["سفر وإقامة — تقدير","$2,000"]],baseTotal:5200,
+   lang:{ready:[["امتحان اللغة IELTS أو OET — تقدير",250]],mid:[["امتحان اللغة — تقدير",250],["كورس إنجليزية قصير — تقدير",400]],zero:[["امتحان اللغة — تقدير",250],["كورس إنجليزية كامل — تقدير",1200]]}}
 };
 function calcCost(){
   var c=document.getElementById('calc-country').value;
   var lang=document.getElementById('calc-lang').value;
   var yr=document.getElementById('calc-year').value;
   var pkg=document.getElementById('calc-package').checked;
-  var d=COSTS[c]; var total=0; var html="<h3>التكلفة التقديرية — "+d.name+"</h3><table><tr><th>البند</th><th>التكلفة</th></tr>";
-  d.items.forEach(function(it){ html+="<tr><td>"+it[0]+"</td><td>"+it[1]+"</td></tr>"; });
-  total=d.base;
-  var langCost= lang==="ready"?0:(lang==="mid"?400:1200);
-  if(langCost>0){ html+="<tr><td>كورس لغة إضافي حسب مستواك — تقدير</td><td>$"+langCost.toLocaleString()+"</td></tr>"; total+=langCost; }
+  var d=COSTS[c]; var total=d.baseTotal; var html="<h3>التكلفة التقديرية — "+d.name+"</h3><table><tr><th>البند</th><th>التكلفة</th></tr>";
+  d.base.forEach(function(it){ html+="<tr><td>"+it[0]+"</td><td>"+it[1]+"</td></tr>"; });
+  d.lang[lang].forEach(function(it){ html+="<tr><td>"+it[0]+"</td><td>$"+it[1].toLocaleString()+"</td></tr>"; total+=it[1]; });
   if(pkg){ html+="<tr><td>باقة مسار المنصة (متوسط $650 من نطاق $400–900)</td><td>$650</td></tr>"; total+=650; }
   var egp=total*RATE;
   html+="</table><p style='margin-top:12px'><strong>الإجمالي التقديري: $"+total.toLocaleString()+" ≈ "+egp.toLocaleString()+" جنيه</strong> (بسعر 54 جنيهاً للدولار).</p>";
   if(yr==="student"){ html+="<p>بما أنك ما زلت طالباً: يمكنك توزيع هذه التكلفة على سنوات دراستك — ابدأ باللغة الآن، فهي أرخص بند وأطولها أثراً.</p>"; }
-  html+="<p class='note'>هذا تقدير للتخطيط فقط وليس عرض سعر. رسوم الامتحانات الرسمية تُدفع للجهات الرسمية مباشرة وتتغير — تحقق من مواقعها قبل الدفع. باقة المنصة لا تشمل رسوم الامتحانات الرسمية.</p>";
+  html+="<p class='note'>هذا تقدير للتخطيط فقط وليس عرض سعر. رسوم الامتحانات الرسمية تُدفع للجهات الرسمية مباشرة وتتغير — تحقق من مواقعها قبل الدفع. باقة المنصة لا تشمل رسوم الامتحانات الرسمية. رسوم AMC بالدولار الأسترالي وتُحوَّل هنا تقريبياً.</p>";
   var out=document.getElementById('calc-out'); out.innerHTML=html; out.style.display='block';
+  if(window.fdCount) window.fdCount('fd-usage-calc');
 }
 
 /* ===== 3) Checklist ===== */
@@ -282,7 +299,7 @@ function renderChecklist(){
   CL_ITEMS.forEach(function(it,i){
     var label=document.createElement('label'); label.className='check'+(saved[i]?' done':'');
     var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!saved[i];
-    cb.onchange=function(){ saved[i]=cb.checked; try{localStorage.setItem('fd-checklist',JSON.stringify(saved));}catch(e){} label.classList.toggle('done',cb.checked); updateClCount(); };
+    cb.onchange=function(){ if(window.fdCount) window.fdCount('fd-usage-checklist'); saved[i]=cb.checked; try{localStorage.setItem('fd-checklist',JSON.stringify(saved));}catch(e){} label.classList.toggle('done',cb.checked); updateClCount(); };
     var sp=document.createElement('span'); sp.innerHTML="<strong>"+it[0]+"</strong> <span class='tag'>"+it[1]+"</span>";
     label.appendChild(cb); label.appendChild(sp); box.appendChild(label);
   });
@@ -343,6 +360,7 @@ function nextMcq(){
     r.innerHTML="<h3>نتيجتك: "+mscore+" من "+MCQ.length+" ("+pct+"%)</h3><p>"+msg+"</p><p>هذه عينة صغيرة من 10 أسئلة فقط. للتدريب الجاد: <a href='services.html'>كورسات المراجعة</a> وبنوك الأسئلة في العضوية.</p>";
     r.style.display='block';
     document.getElementById('mcq-actions').style.display='flex';
+    if(window.fdCount) window.fdCount('fd-usage-mcq');
   }
 }
 function restartMcq(){ mi=0; mscore=0; document.getElementById('mcq-box').style.display='block'; document.getElementById('mcq-result').style.display='none'; document.getElementById('mcq-actions').style.display='none'; renderMcq(); }
@@ -378,6 +396,7 @@ function buildPlan(){
   }
   html+="<p class='note'>هذه خطة عامة للتوجيه، عدّلها حسب ظروفك. للمتابعة الشخصية: <a href='services.html'>باقة مسار دولة واحدة</a> أو <a href='services.html'>استشارة فردية</a>.</p>";
   var out=document.getElementById('plan-out'); out.innerHTML=html; out.style.display='block';
+  if(window.fdCount) window.fdCount('fd-usage-plan');
 }
 </script>
 </body>

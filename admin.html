@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة المالك | Future Doctors — أطباء المستقبل</title>
+<meta name="description" content="لوحة تحكم مالك منصة Future Doctors: طلبات الحجز والمرشدين والاستفسارات، وإحصائيات الاستخدام، وإدارة المحتوى. تعمل محلياً في المتصفح فقط.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E2A47">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><nav class="nav container">
+<a class="brand" href="index.html"><img src="favicon.svg" alt="Future Doctors"><span>Future Doctors<small>لوحة المالك • أطباء المستقبل</small></span></a>
+<div class="nav-links">
+<a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="tools.html">الأدوات</a><a class="nav-cta" href="index.html">العودة للموقع ←</a>
+</div></nav></header>
+
+<main>
+<section class="hero" style="padding:40px 0"><div class="container">
+<span class="eyebrow">خاصة بالمالك فقط</span>
+<h1>لوحة تحكم المالك</h1>
+<p class="lead">طلبات الحجز والمرشدين والاستفسارات، وإحصائيات استخدام الموقع، وقائمة ما زال عليك إكماله — كلها في مكان واحد.</p>
+</div></section>
+
+<section><div class="container">
+
+<div class="callout legal" style="background:#fff8e1;border-color:#f0d48a">
+<strong>⚠️ اقرأ هذا أولاً — حدود هذه اللوحة:</strong>
+<ul style="margin:8px 0 0;line-height:1.9">
+<li>هذه اللوحة <strong>قفل واجهة فقط وليست حماية خادم حقيقية</strong>: الرمز السري (PIN) يُحفظ في متصفحك، وأي شخص يصل إلى جهازك أو متصفحك يستطيع فتح اللوحة. لا تعتبرها حماية أمنية.</li>
+<li>كل البيانات المعروضة هنا <strong>محفوظة محلياً على جهازك ومتصفحك فقط</strong> (localStorage) ولا تُرسل إلى أي خادم — فهي لا تنتقل مع الموقع المنشور ولا تظهر على أي جهاز آخر.</li>
+<li>هذا يعني أيضاً أن <strong>طلبات الحجز الحقيقية لا تصلك إلا عبر تيليجرام</strong> (رسالة الحجز الجاهزة) — النسخة المحلية هنا نسخة تذكير على جهازك فقط، وليست بديلاً عن رسالة تيليجرام.</li>
+<li>لا تضع في هذه اللوحة أي بيانات حساسة (كلمات مرور، أرقام حسابات بنكية، بيانات عملاء كاملة).</li>
+</ul>
+</div>
+
+<!-- PIN GATE -->
+<div id="pin-gate" class="card pin-box">
+<h2 id="pin-title">أدخل رمز الدخول</h2>
+<p class="small" id="pin-sub">الرمز السري محفوظ في هذا المتصفح فقط.</p>
+<div id="pin-set" style="display:none">
+<label for="pin-new">حدّد رمزاً سرياً جديداً (4 أرقام على الأقل)</label>
+<input type="password" id="pin-new" inputmode="numeric" autocomplete="off" placeholder="••••">
+<label for="pin-new2">أعد كتابة الرمز للتأكيد</label>
+<input type="password" id="pin-new2" inputmode="numeric" autocomplete="off" placeholder="••••">
+<div class="btn-row" style="justify-content:center"><button class="btn" onclick="setPin()">حفظ الرمز والدخول</button></div>
+</div>
+<div id="pin-enter">
+<label for="pin-input">الرمز السري</label>
+<input type="password" id="pin-input" inputmode="numeric" autocomplete="off" placeholder="••••" onkeydown="if(event.key==='Enter')unlock()">
+<div class="btn-row" style="justify-content:center"><button class="btn" onclick="unlock()">دخول</button></div>
+<p><button class="btn ghost" onclick="resetPin()">نسيت الرمز؟ إعادة تعيينه</button></p>
+</div>
+<p id="pin-error" class="small" style="color:#b3261e;display:none"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" style="display:none">
+
+<div class="section-head"><h2>نظرة عامة</h2><p>الأرقام أدناه من استخدام هذا المتصفح فقط (localStorage). <span id="demo-note"></span></p></div>
+<div class="grid g3" id="stats-grid"></div>
+<div id="demo-banner" class="callout" style="display:none"><strong>بيانات توضيحية للتجربة:</strong> لا توجد طلبات حقيقية محفوظة بعد على هذا الجهاز، فتعرض اللوحة أدناه أمثلة توضيحية لتجربة الأزرار والتصدير — وهي <strong>ليست حجوزات أو عملاء حقيقيين</strong>، وتختفي تلقائياً فور وصول أول طلب حقيقي. <button class="btn ghost" onclick="hideDemo()">إخفاء البيانات التوضيحية</button></div>
+
+<div class="section-head" style="margin-top:36px"><h2>طلبات الحجز</h2><p>من نموذج الحجز في صفحة الخدمات (نسخة محلية) — الطلب الحقيقي يصلك عبر تيليجرام.</p></div>
+<div class="btn-row"><button class="btn ghost" onclick="exportCSV('bookings')">⬇ تصدير CSV</button></div>
+<div class="table-wrap" style="margin-top:12px"><table class="admin-table" id="tbl-bookings"></table></div>
+
+<div class="section-head" style="margin-top:36px"><h2>طلبات الانضمام كمرشد</h2><p>من نموذج الانضمام في صفحة الخدمات.</p></div>
+<div class="btn-row"><button class="btn ghost" onclick="exportCSV('mentors')">⬇ تصدير CSV</button></div>
+<div class="table-wrap" style="margin-top:12px"><table class="admin-table" id="tbl-mentors"></table></div>
+
+<div class="section-head" style="margin-top:36px"><h2>الاستفسارات (الاستشارة المجانية)</h2><p>أسئلة الزوار من نموذج الاستشارة المجانية القصيرة.</p></div>
+<div class="btn-row"><button class="btn ghost" onclick="exportCSV('inquiries')">⬇ تصدير CSV</button></div>
+<div class="table-wrap" style="margin-top:12px"><table class="admin-table" id="tbl-inquiries"></table></div>
+
+<div class="section-head" style="margin-top:36px"><h2>إدارة المحتوى — حالة كل عنصر</h2><p>ما هو جاهز للنشر، وما الذي يحتاج بيانات حقيقية منك قبل الاعتماد.</p></div>
+<div class="table-wrap"><table class="admin-table">
+<thead><tr><th>العنصر</th><th>النوع</th><th>الحالة</th><th>ملاحظة المالك</th></tr></thead>
+<tbody>
+<tr><td>الصفحة الرئيسية (index.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>الأرقام من دراسة ديسمبر 2026 — تُحدَّث دورياً.</td></tr>
+<tr><td>المسارات والدول (pathways.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>يشمل جدول اللغة + تصحيحات UKMLA وMCCQE (ديسمبر 2026).</td></tr>
+<tr><td>الخدمات والأسعار (services.html)</td><td>صفحة</td><td><span class="status-pill status-acc">يحتاج اعتماداً</span></td><td>أسعار الباقات من الدراسة؛ أسعار الخدمات الفردية مقترحة وتحتاج اعتمادك.</td></tr>
+<tr><td>الأدلة العملية (guides.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>10 أدلة كاملة.</td></tr>
+<tr><td>الأدوات (tools.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>5 أدوات تفاعلية تعمل في المتصفح.</td></tr>
+<tr><td>الأسئلة الشائعة (faq.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>24 سؤالاً وجواباً + بيانات منظمة FAQPage.</td></tr>
+<tr><td>مسرد المصطلحات (glossary.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>30 مصطلحاً مع بحث فوري.</td></tr>
+<tr><td>لوحة المالك (admin.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>محلية فقط — لا تظهر في خريطة الموقع ولا في محركات البحث.</td></tr>
+<tr><td>باقة القبول $300–600</td><td>خدمة</td><td><span class="status-pill status-new">جاهز</span></td><td>السعر من دراسة الجدوى.</td></tr>
+<tr><td>باقة مسار دولة واحدة $400–900</td><td>خدمة</td><td><span class="status-pill status-new">جاهز</span></td><td>السعر من دراسة الجدوى.</td></tr>
+<tr><td>عضوية أثناء الدراسة ≈ 3,200 جنيه/سنة</td><td>خدمة</td><td><span class="status-pill status-new">جاهز</span></td><td>السعر من دراسة الجدوى.</td></tr>
+<tr><td>استشارة فردية $25 / مراجعة CV ‏$35 / محاكاة $40 / كورس مراجعة $30 / إنجليزية $60 / بحث $80</td><td>خدمات فردية</td><td><span class="status-pill status-acc">يحتاج اعتماداً</span></td><td>أسعار مقترحة من فريق البناء — لم ترد في دراسة الجدوى. اعتمدها أو عدّلها.</td></tr>
+<tr><td>برنامج الإحالة (خصم 10%) والحجز المبكر (خصم 10%)</td><td>عرض</td><td><span class="status-pill status-acc">يحتاج اعتماداً</span></td><td>عرضان مقترحان لزيادة التحويل — فعّلهما أو عدّل النسبة قبل الإعلان.</td></tr>
+<tr><td>المرشدون (أدوار بلا أسماء)</td><td>قسم</td><td><span class="status-pill status-acc">يحتاج بيانات حقيقية</span></td><td>أضف أسماء المرشدين الحقيقيين بموافقتهم فقط — لا تنشر أسماء دون موافقة.</td></tr>
+<tr><td>قصص الرحلة (3 قصص)</td><td>قسم</td><td><span class="status-pill status-acc">يحتاج بيانات حقيقية</span></td><td>القصص الحالية توضيحية وموسومة بذلك — استبدلها بقصص حقيقية بموافقة أصحابها عند توفرها.</td></tr>
+<tr><td>تفاصيل الدفع الحقيقية</td><td>بيانات</td><td><span class="status-pill status-rej">غير مكتمل</span></td><td>أضف وسيلة الدفع المعتمدة (تحويل بنكي/محفظة/غيرها) — تُرسل للعميل عبر تيليجرام فقط، ولا تُنشر في الموقع.</td></tr>
+<tr><td>روابط قنوات تيليجرام والدفعات</td><td>روابط</td><td><span class="status-pill status-acc">يحتاج تأكيداً</span></td><td>البوت موجود (Medical_194_bot). أكّد روابط القناة الرئيسية وقنوات الدفعات 196–200 قبل ربطها علناً.</td></tr>
+</tbody>
+</table></div>
+
+<div class="section-head" style="margin-top:36px"><h2>ما زال عليك إكماله — قائمة المالك</h2><p>علّم كل بند تنجزه — تُحفظ علاماتك في هذا المتصفح.</p></div>
+<div id="owner-tasks"></div>
+
+<div class="section-head" style="margin-top:36px"><h2>نسخة احتياطية ومسح البيانات</h2></div>
+<div class="btn-row">
+<button class="btn" onclick="exportJSON()">⬇ تصدير نسخة احتياطية (JSON) لكل البيانات المحلية</button>
+<button class="btn ghost" onclick="clearAllData()">🗑 مسح كل البيانات المحلية لهذا الموقع</button>
+<button class="btn ghost" onclick="lock()">🔒 قفل اللوحة</button>
+</div>
+<p class="note" style="margin-top:12px">تذكير: هذه البيانات موجودة على جهازك فقط. إن فتحت الموقع من جهاز آخر فلن تجدها — صدّر نسخة JSON احتياطية دورياً إن أردت الاحتفاظ بها.</p>
+</div>
+
+</div></section>
+</main>
+
+<footer><div class="container"><div class="grid">
+<div><h4>Future Doctors</h4><p>منصة خدمية ترافق طالب الطب والطبيب من قبل دخول الكلية حتى الزمالة والعمل في الخارج. مجتمع طبي عربي منذ 2021.</p></div>
+<div><h4>المسارات</h4><p><a href="pathways.html">بريطانيا</a> • <a href="pathways.html">ألمانيا</a> • <a href="pathways.html">أمريكا</a> • <a href="pathways.html">السعودية والخليج</a> • <a href="pathways.html">أيرلندا</a> • <a href="pathways.html">كندا</a> • <a href="pathways.html">أستراليا</a></p></div>
+<div><h4>المنصة</h4><p><a href="services.html">الخدمات والأسعار</a><br><a href="guides.html">الأدلة العملية</a><br><a href="glossary.html">مسرد المصطلحات</a><br><a href="tools.html">الأدوات المجانية</a><br><a href="faq.html">الأسئلة الشائعة</a><br><a href="admin.html">لوحة المالك</a></p></div>
+<div><h4>تواصل</h4><p>بوت تيليجرام: <a href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">Medical_194_bot@</a><br>آخر تحديث للمحتوى: ديسمبر 2026<br>الأسعار والرسوم تقديرية وتتغير — راجع دائماً الموقع الرسمي لكل جهة.</p></div>
+</div><div class="copyright">© 2026 Future Doctors — أطباء المستقبل. المنصة ليست وكيلاً رسمياً لأي جامعة أو جهة توظيف، ولا تعد بنتائج مضمونة. حماية البيانات وفق القانون المصري رقم 151 لسنة 2020.</div></div></footer>
+<script src="app.js"></script>
+<script>
+/* ===== لوحة المالك — كل شيء محلي (localStorage) ===== */
+var DEMO = {
+  bookings: [
+    {id:'DEMO-B1', date:'2026-12-08T09:00:00', name:'طالب تجريبي', stage:'طبيب حديث التخرج', country:'ألمانيا', service:'باقة مسار دولة واحدة ($400-900)', notes:'مثال توضيحي فقط — ليس طلباً حقيقياً', status:'جديد', demo:true},
+    {id:'DEMO-B2', date:'2026-12-08T08:30:00', name:'طالبة تجريبية', stage:'طالب طب — سنة خامسة أو سادسة', country:'بريطانيا', service:'استشارة مسار فردية ($35)', notes:'مثال توضيحي فقط — ليس طلباً حقيقياً', status:'جديد', demo:true}
+  ],
+  mentors: [
+    {id:'DEMO-M1', date:'2026-12-08T08:00:00', name:'طبيب تجريبي', country:'بريطانيا', exp:'اجتاز PLAB — مثال توضيحي فقط', handle:'@demo', status:'جديد', demo:true}
+  ],
+  inquiries: [
+    {id:'DEMO-Q1', date:'2026-12-08T07:30:00', name:'زائر تجريبي', stage:'طالب طب', question:'هل أبدأ ببريطانيا أم ألمانيا؟ — مثال توضيحي فقط', status:'جديد', demo:true}
+  ]
+};
+var OWNER_TASKS = [
+  'اعتماد أسعار الخدمات الفردية المقترحة ($25 / $30 / $35 / $40 / $60 / $80) أو تعديلها',
+  'إضافة تفاصيل الدفع الحقيقية (وسيلة الدفع المعتمدة) — تُرسل عبر تيليجرام فقط',
+  'إضافة أسماء المرشدين الحقيقيين بموافقتهم',
+  'تأكيد روابط قناة تيليجرام الرئيسية وقنوات الدفعات 196–200',
+  'مراجعة سياسة الاسترداد المعلنة وتأكيدها',
+  'تحديث رسوم PLAB وUSMLE من المواقع الرسمية قبل كل موسم تقديم',
+  'إضافة رقم تواصل أو بريد إلكتروني للمنصة إن وجد',
+  'مراجعة أرقام حاسبة التكلفة التقديرية وتأكيدها'
+];
+function lsGet(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } }
+function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function esc(s){ return String(s === undefined || s === null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtDate(iso){ try { return new Date(iso).toLocaleString('ar-EG', {dateStyle:'medium', timeStyle:'short'}); } catch(e){ return iso; } }
+function demoHidden(){ return lsGet('fd-hide-demo', false); }
+function realList(key){ return lsGet(key, []); }
+function shownList(key, demoKey){
+  var real = realList(key);
+  if (real.length) return {items: real, demo: false};
+  if (demoHidden()) return {items: [], demo: false};
+  return {items: DEMO[demoKey], demo: true};
+}
+
+/* ----- PIN ----- */
+function pinExists(){ return !!localStorage.getItem('fd-admin-pin'); }
+function showGate(){
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('pin-gate').style.display = 'block';
+  if (!pinExists()) {
+    document.getElementById('pin-title').textContent = 'حدّد رمز الدخول لأول مرة';
+    document.getElementById('pin-sub').textContent = 'هذه أول مرة تفتح فيها اللوحة من هذا المتصفح — اختر رمزاً سرياً (4 أرقام على الأقل) واحفظه، فستحتاجه عند كل دخول.';
+    document.getElementById('pin-set').style.display = 'block';
+    document.getElementById('pin-enter').style.display = 'none';
+  } else {
+    document.getElementById('pin-title').textContent = 'أدخل رمز الدخول';
+    document.getElementById('pin-sub').textContent = 'الرمز السري محفوظ في هذا المتصفح فقط.';
+    document.getElementById('pin-set').style.display = 'none';
+    document.getElementById('pin-enter').style.display = 'block';
+  }
+}
+function pinError(msg){ var e = document.getElementById('pin-error'); e.textContent = msg; e.style.display = 'block'; }
+function setPin(){
+  var a = document.getElementById('pin-new').value || '';
+  var b = document.getElementById('pin-new2').value || '';
+  if (a.length < 4) { pinError('الرمز قصير — اختر 4 أرقام على الأقل.'); return; }
+  if (a !== b) { pinError('الرمزان غير متطابقين — أعد كتابتهما.'); return; }
+  try { localStorage.setItem('fd-admin-pin', a); } catch(e){}
+  sessionStorage.setItem('fd-admin-unlocked', '1');
+  openDashboard();
+}
+function unlock(){
+  var v = document.getElementById('pin-input').value || '';
+  if (v && v === localStorage.getItem('fd-admin-pin')) {
+    sessionStorage.setItem('fd-admin-unlocked', '1');
+    openDashboard();
+  } else { pinError('رمز غير صحيح — حاول مرة أخرى.'); }
+}
+function resetPin(){
+  if (!confirm('سيتم حذف الرمز الحالي، وستحدد رمزاً جديداً عند الدخول التالي. البيانات المحفوظة (الطلبات والإحصائيات) لن تُحذف. هل أنت متأكد؟')) return;
+  try { localStorage.removeItem('fd-admin-pin'); sessionStorage.removeItem('fd-admin-unlocked'); } catch(e){}
+  showGate();
+}
+function lock(){
+  sessionStorage.removeItem('fd-admin-unlocked');
+  document.getElementById('pin-input').value = '';
+  showGate();
+}
+
+/* ----- Dashboard render ----- */
+function statCard(num, label, badge){
+  return '<div class="card stat-admin"><b>' + num + '</b><span>' + label + '</span><br>' + badge + '</div>';
+}
+function renderStats(){
+  var b = shownList('fd-bookings', 'bookings');
+  var m = shownList('fd-mentors', 'mentors');
+  var q = shownList('fd-inquiries', 'inquiries');
+  var visits = 0; try { visits = parseInt(localStorage.getItem('fd-visits-total') || '0', 10) || 0; } catch(e){}
+  var tools = 0; ['fd-usage-quiz','fd-usage-calc','fd-usage-checklist','fd-usage-mcq','fd-usage-plan','fd-usage-glossary','fd-usage-booking'].forEach(function(k){ try { tools += parseInt(localStorage.getItem(k) || '0', 10) || 0; } catch(e){} });
+  var anyDemo = b.demo && m.demo && q.demo; /* الشريط يظهر فقط عند عدم وجود أي بيانات حقيقية بعد */
+  var tasksDone = lsGet('fd-owner-tasks', {});
+  var tasksLeft = OWNER_TASKS.filter(function(_, i){ return !tasksDone[i]; }).length;
+  document.getElementById('demo-banner').style.display = anyDemo ? 'block' : 'none';
+  document.getElementById('demo-note').textContent = anyDemo ? 'الأرقام المعروضة الآن توضيحية للتجربة، وتُستبدل تلقائياً بالبيانات الفعلية.' : 'الأرقام الموسومة بـ «توضيحي» أمثلة للتجربة فقط؛ وما عداها فعلي من استخدام هذا المتصفح.';
+  var realBadge = '<span class="real-badge">فعلي</span>';
+  var demoBadge = '<span class="demo-badge">توضيحي</span>';
+  document.getElementById('stats-grid').innerHTML =
+    statCard(visits.toLocaleString('ar-EG'), 'زيارة للصفحات (هذا المتصفح)', realBadge) +
+    statCard(tools.toLocaleString('ar-EG'), 'استخدام للأدوات (اختبار/حاسبة/أسئلة/خطة/مسرد)', realBadge) +
+    statCard(b.items.length, 'طلبات حجز', b.demo ? demoBadge : realBadge) +
+    statCard(m.items.length, 'طلبات انضمام كمرشد', m.demo ? demoBadge : realBadge) +
+    statCard(q.items.length, 'استفسارات (استشارة مجانية)', q.demo ? demoBadge : realBadge) +
+    statCard(tasksLeft + ' / ' + OWNER_TASKS.length, 'بنود متبقية في قائمة المالك', realBadge);
+}
+function statusPill(s){
+  if (s === 'مقبول') return '<span class="status-pill status-acc">مقبول</span>';
+  if (s === 'مرفوض') return '<span class="status-pill status-rej">مرفوض</span>';
+  return '<span class="status-pill status-new">جديد</span>';
+}
+function actionBtns(key, id, demo){
+  if (demo) return '<span class="small">توضيحي — بلا إجراءات</span>';
+  return '<button class="btn ghost" onclick="setStatus(\'' + key + '\',\'' + id + '\',\'مقبول\')">قبول</button> ' +
+         '<button class="btn ghost" onclick="setStatus(\'' + key + '\',\'' + id + '\',\'مرفوض\')">رفض</button> ' +
+         '<button class="btn ghost" onclick="delItem(\'' + key + '\',\'' + id + '\')">حذف</button>';
+}
+function renderTable(key, demoKey, elId, cols, rowFn){
+  var s = shownList(key, demoKey);
+  var h = '<thead><tr>' + cols.map(function(c){ return '<th>' + c + '</th>'; }).join('') + '<th>الحالة</th><th>إجراءات</th></tr></thead><tbody>';
+  if (!s.items.length) h += '<tr><td colspan="' + (cols.length + 2) + '">لا توجد عناصر بعد — ستظهر هنا أول طلبات حقيقية.</td></tr>';
+  s.items.forEach(function(it){
+    h += '<tr>' + rowFn(it) + '<td>' + statusPill(it.status) + (it.demo ? ' <span class="demo-badge">توضيحي</span>' : '') + '</td><td>' + actionBtns(key, it.id, !!it.demo) + '</td></tr>';
+  });
+  h += '</tbody>';
+  document.getElementById(elId).innerHTML = h;
+}
+function renderLists(){
+  renderTable('fd-bookings', 'bookings', 'tbl-bookings', ['التاريخ','الاسم','المرحلة','الدولة','الخدمة','ملاحظة'], function(it){
+    return '<td>' + fmtDate(it.date) + '</td><td>' + esc(it.name) + '</td><td>' + esc(it.stage) + '</td><td>' + esc(it.country) + '</td><td>' + esc(it.service) + '</td><td>' + esc(it.notes) + '</td>';
+  });
+  renderTable('fd-mentors', 'mentors', 'tbl-mentors', ['التاريخ','الاسم','الدولة','التجربة','تيليجرام'], function(it){
+    return '<td>' + fmtDate(it.date) + '</td><td>' + esc(it.name) + '</td><td>' + esc(it.country) + '</td><td>' + esc(it.exp) + '</td><td>' + esc(it.handle) + '</td>';
+  });
+  renderTable('fd-inquiries', 'inquiries', 'tbl-inquiries', ['التاريخ','الاسم','المرحلة','السؤال'], function(it){
+    return '<td>' + fmtDate(it.date) + '</td><td>' + esc(it.name) + '</td><td>' + esc(it.stage) + '</td><td>' + esc(it.question) + '</td>';
+  });
+}
+function renderOwnerTasks(){
+  var done = lsGet('fd-owner-tasks', {});
+  var box = document.getElementById('owner-tasks'); box.innerHTML = '';
+  OWNER_TASKS.forEach(function(task, i){
+    var label = document.createElement('label');
+    label.className = 'owner-task' + (done[i] ? ' done' : '');
+    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!done[i];
+    cb.onchange = function(){ done[i] = cb.checked; lsSet('fd-owner-tasks', done); label.classList.toggle('done', cb.checked); renderStats(); };
+    var sp = document.createElement('span'); sp.textContent = task;
+    label.appendChild(cb); label.appendChild(sp); box.appendChild(label);
+  });
+}
+function renderAll(){ renderStats(); renderLists(); renderOwnerTasks(); }
+function openDashboard(){
+  document.getElementById('pin-gate').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+  renderAll();
+}
+function setStatus(key, id, status){
+  var list = realList(key);
+  list.forEach(function(it){ if (it.id === id) it.status = status; });
+  lsSet(key, list); renderAll();
+}
+function delItem(key, id){
+  if (!confirm('حذف هذا العنصر نهائياً من هذا المتصفح؟')) return;
+  lsSet(key, realList(key).filter(function(it){ return it.id !== id; }));
+  renderAll();
+}
+function hideDemo(){ lsSet('fd-hide-demo', true); renderAll(); }
+function download(filename, text, type){
+  var blob = new Blob([text], {type: type || 'text/plain;charset=utf-8'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+}
+function toCSV(rows){
+  return rows.map(function(r){ return r.map(function(c){ return '"' + String(c === undefined || c === null ? '' : c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+}
+function exportCSV(which){
+  var map = {bookings:['fd-bookings','bookings', ['التاريخ','الاسم','المرحلة','الدولة','الخدمة','ملاحظة','الحالة'], function(it){ return [it.date, it.name, it.stage, it.country, it.service, it.notes, it.status]; }],
+             mentors:['fd-mentors','mentors', ['التاريخ','الاسم','الدولة','التجربة','تيليجرام','الحالة'], function(it){ return [it.date, it.name, it.country, it.exp, it.handle, it.status]; }],
+             inquiries:['fd-inquiries','inquiries', ['التاريخ','الاسم','المرحلة','السؤال','الحالة'], function(it){ return [it.date, it.name, it.stage, it.question, it.status]; }]};
+  var m = map[which]; var list = realList(m[0]);
+  if (!list.length) { alert('لا توجد بيانات فعلية لتصديرها في هذا القسم بعد — البيانات المعروضة توضيحية فقط ولا تُصدَّر.'); return; }
+  download('future-doctors-' + m[1] + '.csv', '\ufeff' + toCSV([m[2]].concat(list.map(m[3]))), 'text/csv;charset=utf-8');
+}
+function exportJSON(){
+  var data = {};
+  Object.keys(localStorage).forEach(function(k){ if (k.indexOf('fd-') === 0) data[k] = lsGet(k, localStorage.getItem(k)); });
+  download('future-doctors-backup.json', JSON.stringify(data, null, 2), 'application/json');
+}
+function clearAllData(){
+  if (!confirm('سيتم مسح كل بيانات المنصة المحفوظة في هذا المتصفح (الطلبات، الإحصائيات، الرمز، قائمة المالك). هل أنت متأكد؟')) return;
+  var keys = []; Object.keys(localStorage).forEach(function(k){ if (k.indexOf('fd-') === 0) keys.push(k); });
+  keys.forEach(function(k){ localStorage.removeItem(k); });
+  sessionStorage.removeItem('fd-admin-unlocked');
+  showGate();
+}
+
+/* init */
+if (sessionStorage.getItem('fd-admin-unlocked') === '1' && pinExists()) { openDashboard(); }
+else { showGate(); }
+</script>
+</body>
+</html>

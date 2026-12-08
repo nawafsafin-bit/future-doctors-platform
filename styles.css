@@ -153,3 +153,23 @@ footer .grid{grid-template-columns:repeat(4,1fr)}
 .float-wa{position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;background:#25D366;color:#fff;border-radius:999px;padding:11px 18px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .float-wa:hover{text-decoration:none}
 @media print{.nav-links,.menu-btn,.float-wa,footer,.btn-row{display:none!important}body{background:#fff}}
+
+/* Anchors under sticky header */
+section[id],article[id]{scroll-margin-top:76px}
+/* Admin dashboard */
+.pin-box{max-width:420px;margin:0 auto;text-align:center}
+.pin-box input{text-align:center;font-size:1.3rem;letter-spacing:.35em}
+.stat-admin{text-align:center}
+.stat-admin b{display:block;font-family:"Cairo";font-size:1.7rem;color:var(--navy)}
+.admin-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.admin-table th,.admin-table td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+.demo-badge{background:#fdf3d7;color:#8a6d00;font-weight:700;border-radius:8px;padding:2px 8px;font-size:.75rem}
+.real-badge{background:#e7f6ec;color:var(--ok);font-weight:700;border-radius:8px;padding:2px 8px;font-size:.75rem}
+.status-pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.status-new{background:#e7f6ec;color:var(--ok)}
+.status-acc{background:#e6f5f3;color:var(--teal-dark)}
+.status-rej{background:#fdecea;color:var(--danger)}
+.owner-task{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff;cursor:pointer}
+.owner-task input{width:20px;height:20px;margin-top:3px;accent-color:var(--teal)}
+.owner-task.done{background:var(--mint)}
+.owner-task.done span{text-decoration:line-through;color:var(--muted)}
