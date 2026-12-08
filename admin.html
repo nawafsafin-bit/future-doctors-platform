@@ -7,7 +7,6 @@
 <meta name="description" content="لوحة تحكم مالك منصة Future Doctors: طلبات الحجز والمرشدين والاستفسارات، وإحصائيات الاستخدام، وإدارة المحتوى. تعمل محلياً في المتصفح فقط.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0E2A47">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -15,7 +14,7 @@
 </head>
 <body>
 <header class="site"><nav class="nav container">
-<a class="brand" href="index.html"><img src="favicon.svg" alt="Future Doctors"><span>Future Doctors<small>لوحة المالك • أطباء المستقبل</small></span></a>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="40" height="40" role="img" aria-label="Future Doctors"><rect width="64" height="64" rx="12" fill="#0E2A47"/><polyline points="10,36 22,36 27,22 34,48 39,30 45,36 54,36" fill="none" stroke="#7FE0D8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="58" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">FD</text></svg></span><span>Future Doctors<small>لوحة المالك • أطباء المستقبل</small></span></a>
 <div class="nav-links">
 <a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="tools.html">الأدوات</a><a class="nav-cta" href="index.html">العودة للموقع ←</a>
 </div></nav></header>
@@ -30,7 +29,7 @@
 <section><div class="container">
 
 <div class="callout legal" style="background:#fff8e1;border-color:#f0d48a">
-<strong>⚠️ اقرأ هذا أولاً — حدود هذه اللوحة:</strong>
+<strong>تنبيه: ️ اقرأ هذا أولاً — حدود هذه اللوحة:</strong>
 <ul style="margin:8px 0 0;line-height:1.9">
 <li>هذه اللوحة <strong>قفل واجهة فقط وليست حماية خادم حقيقية</strong>: الرمز السري (PIN) يُحفظ في متصفحك، وأي شخص يصل إلى جهازك أو متصفحك يستطيع فتح اللوحة. لا تعتبرها حماية أمنية.</li>
 <li>كل البيانات المعروضة هنا <strong>محفوظة محلياً على جهازك ومتصفحك فقط</strong> (localStorage) ولا تُرسل إلى أي خادم — فهي لا تنتقل مع الموقع المنشور ولا تظهر على أي جهاز آخر.</li>
@@ -67,15 +66,15 @@
 <div id="demo-banner" class="callout" style="display:none"><strong>بيانات توضيحية للتجربة:</strong> لا توجد طلبات حقيقية محفوظة بعد على هذا الجهاز، فتعرض اللوحة أدناه أمثلة توضيحية لتجربة الأزرار والتصدير — وهي <strong>ليست حجوزات أو عملاء حقيقيين</strong>، وتختفي تلقائياً فور وصول أول طلب حقيقي. <button class="btn ghost" onclick="hideDemo()">إخفاء البيانات التوضيحية</button></div>
 
 <div class="section-head" style="margin-top:36px"><h2>طلبات الحجز</h2><p>من نموذج الحجز في صفحة الخدمات (نسخة محلية) — الطلب الحقيقي يصلك عبر تيليجرام.</p></div>
-<div class="btn-row"><button class="btn ghost" onclick="exportCSV('bookings')">⬇ تصدير CSV</button></div>
+<div class="btn-row"><button class="btn ghost" onclick="exportCSV('bookings')"> تصدير CSV</button></div>
 <div class="table-wrap" style="margin-top:12px"><table class="admin-table" id="tbl-bookings"></table></div>
 
 <div class="section-head" style="margin-top:36px"><h2>طلبات الانضمام كمرشد</h2><p>من نموذج الانضمام في صفحة الخدمات.</p></div>
-<div class="btn-row"><button class="btn ghost" onclick="exportCSV('mentors')">⬇ تصدير CSV</button></div>
+<div class="btn-row"><button class="btn ghost" onclick="exportCSV('mentors')"> تصدير CSV</button></div>
 <div class="table-wrap" style="margin-top:12px"><table class="admin-table" id="tbl-mentors"></table></div>
 
 <div class="section-head" style="margin-top:36px"><h2>الاستفسارات (الاستشارة المجانية)</h2><p>أسئلة الزوار من نموذج الاستشارة المجانية القصيرة.</p></div>
-<div class="btn-row"><button class="btn ghost" onclick="exportCSV('inquiries')">⬇ تصدير CSV</button></div>
+<div class="btn-row"><button class="btn ghost" onclick="exportCSV('inquiries')"> تصدير CSV</button></div>
 <div class="table-wrap" style="margin-top:12px"><table class="admin-table" id="tbl-inquiries"></table></div>
 
 <div class="section-head" style="margin-top:36px"><h2>إدارة المحتوى — حالة كل عنصر</h2><p>ما هو جاهز للنشر، وما الذي يحتاج بيانات حقيقية منك قبل الاعتماد.</p></div>
@@ -107,9 +106,9 @@
 
 <div class="section-head" style="margin-top:36px"><h2>نسخة احتياطية ومسح البيانات</h2></div>
 <div class="btn-row">
-<button class="btn" onclick="exportJSON()">⬇ تصدير نسخة احتياطية (JSON) لكل البيانات المحلية</button>
-<button class="btn ghost" onclick="clearAllData()">🗑 مسح كل البيانات المحلية لهذا الموقع</button>
-<button class="btn ghost" onclick="lock()">🔒 قفل اللوحة</button>
+<button class="btn" onclick="exportJSON()"> تصدير نسخة احتياطية (JSON) لكل البيانات المحلية</button>
+<button class="btn ghost" onclick="clearAllData()">حذف مسح كل البيانات المحلية لهذا الموقع</button>
+<button class="btn ghost" onclick="lock()">قفل قفل اللوحة</button>
 </div>
 <p class="note" style="margin-top:12px">تذكير: هذه البيانات موجودة على جهازك فقط. إن فتحت الموقع من جهاز آخر فلن تجدها — صدّر نسخة JSON احتياطية دورياً إن أردت الاحتفاظ بها.</p>
 </div>
@@ -120,7 +119,7 @@
 <footer><div class="container"><div class="grid">
 <div><h4>Future Doctors</h4><p>منصة خدمية ترافق طالب الطب والطبيب من قبل دخول الكلية حتى الزمالة والعمل في الخارج. مجتمع طبي عربي منذ 2021.</p></div>
 <div><h4>المسارات</h4><p><a href="pathways.html">بريطانيا</a> • <a href="pathways.html">ألمانيا</a> • <a href="pathways.html">أمريكا</a> • <a href="pathways.html">السعودية والخليج</a> • <a href="pathways.html">أيرلندا</a> • <a href="pathways.html">كندا</a> • <a href="pathways.html">أستراليا</a></p></div>
-<div><h4>المنصة</h4><p><a href="services.html">الخدمات والأسعار</a><br><a href="guides.html">الأدلة العملية</a><br><a href="glossary.html">مسرد المصطلحات</a><br><a href="tools.html">الأدوات المجانية</a><br><a href="faq.html">الأسئلة الشائعة</a><br><a href="admin.html">لوحة المالك</a></p></div>
+<div><h4>المنصة</h4><p><a href="services.html">الخدمات والأسعار</a><br><a href="guides.html">الأدلة العملية</a><br><a href="glossary.html">مسرد المصطلحات</a><br><a href="tools.html">الأدوات المجانية</a><br><a href="faq.html">الأسئلة الشائعة</a><br><a href="courses.html">الكورسات التعليمية</a><br><a href="advertise.html">أعلن معنا والشراكات</a><br><a href="admin.html">لوحة المالك</a></p></div>
 <div><h4>تواصل</h4><p>بوت تيليجرام: <a href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">Medical_194_bot@</a><br>آخر تحديث للمحتوى: ديسمبر 2026<br>الأسعار والرسوم تقديرية وتتغير — راجع دائماً الموقع الرسمي لكل جهة.</p></div>
 </div><div class="copyright">© 2026 Future Doctors — أطباء المستقبل. المنصة ليست وكيلاً رسمياً لأي جامعة أو جهة توظيف، ولا تعد بنتائج مضمونة. حماية البيانات وفق القانون المصري رقم 151 لسنة 2020.</div></div></footer>
 <script src="app.js"></script>
