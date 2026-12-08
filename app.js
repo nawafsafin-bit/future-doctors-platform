@@ -128,4 +128,27 @@
     var tg = document.getElementById('fc-tg');
     if (tg) { tg.href = 'https://t.me/Medical_194_bot?text=' + encodeURIComponent(msg); tg.style.display = 'inline-block'; }
   };
+
+  /* نموذج طلب إعلان أو شراكة (advertise.html) — رسالة تيليجرام فقط، بلا إرسال لخادم */
+  window.buildAdRequest = function () {
+    var name = (document.getElementById('ad-name') || {}).value || '';
+    var type = (document.getElementById('ad-type') || {}).value || '';
+    var place = (document.getElementById('ad-place') || {}).value || '';
+    var msg = (document.getElementById('ad-msg') || {}).value || '';
+    if (!name.trim()) { alert('من فضلك اكتب اسم الجهة أو الشخص أولاً.'); return; }
+    var lines = [
+      'مرحباً، أريد تقديم طلب في Future Doctors:',
+      'الجهة / الاسم: ' + name.trim(),
+      'نوع الطلب: ' + type,
+      'الموضع / المجال: ' + place
+    ];
+    if (msg.trim()) lines.push('نبذة: ' + msg.trim());
+    lines.push('— أُرسلت من صفحة "أعلن معنا" في موقع Future Doctors');
+    var text = lines.join('\n');
+    var out = document.getElementById('ad-out');
+    if (out) { out.textContent = text; out.style.display = 'block'; }
+    var tg = document.getElementById('ad-tg');
+    if (tg) { tg.href = 'https://t.me/Medical_194_bot?text=' + encodeURIComponent(text); tg.style.display = 'inline-block'; }
+    window.fdCount('fd-usage-ad');
+  };
 })();
