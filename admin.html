@@ -7,6 +7,7 @@
 <meta name="description" content="لوحة تحكم مالك منصة Future Doctors: طلبات الحجز والمرشدين والاستفسارات، وإحصائيات الاستخدام، وإدارة المحتوى. تعمل محلياً في المتصفح فقط.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0E2A47">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -14,9 +15,10 @@
 </head>
 <body>
 <header class="site"><nav class="nav container">
-<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="40" height="40" role="img" aria-label="Future Doctors"><rect width="64" height="64" rx="12" fill="#0E2A47"/><polyline points="10,36 22,36 27,22 34,48 39,30 45,36 54,36" fill="none" stroke="#7FE0D8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="58" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">FD</text></svg></span><span>Future Doctors<small>لوحة المالك • أطباء المستقبل</small></span></a>
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="40" height="40" role="img" aria-label="Future Doctors"><rect width="64" height="64" rx="12" fill="#0E2A47"/><polyline points="10,36 22,36 27,22 34,48 39,30 45,36 54,36" fill="none" stroke="#7FE0D8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="58" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">FD</text></svg></span><span class="brand-text">Future Doctors<small>أطباء المستقبل • من قبل الطب إلى الزمالة</small></span></a>
+<button class="menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="فتح القائمة">القائمة</button>
 <div class="nav-links">
-<a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="tools.html">الأدوات</a><a class="nav-cta" href="index.html">العودة للموقع ←</a>
+<a href="index.html">الرئيسية</a><a href="library.html">المكتبة</a><a href="bot.html">البوت</a><a href="services.html">الخدمات</a><a href="tools.html">الأدوات</a><a class="lang-switch" href="en/index.html" lang="en">English</a><a class="nav-cta" href="index.html">العودة للموقع</a>
 </div></nav></header>
 
 <main>
@@ -29,7 +31,7 @@
 <section><div class="container">
 
 <div class="callout legal" style="background:#fff8e1;border-color:#f0d48a">
-<strong>تنبيه: ️ اقرأ هذا أولاً — حدود هذه اللوحة:</strong>
+<strong>تنبيه: اقرأ هذا أولاً — حدود هذه اللوحة:</strong>
 <ul style="margin:8px 0 0;line-height:1.9">
 <li>هذه اللوحة <strong>قفل واجهة فقط وليست حماية خادم حقيقية</strong>: الرمز السري (PIN) يُحفظ في متصفحك، وأي شخص يصل إلى جهازك أو متصفحك يستطيع فتح اللوحة. لا تعتبرها حماية أمنية.</li>
 <li>كل البيانات المعروضة هنا <strong>محفوظة محلياً على جهازك ومتصفحك فقط</strong> (localStorage) ولا تُرسل إلى أي خادم — فهي لا تنتقل مع الموقع المنشور ولا تظهر على أي جهاز آخر.</li>
@@ -86,8 +88,13 @@
 <tr><td>الخدمات والأسعار (services.html)</td><td>صفحة</td><td><span class="status-pill status-acc">يحتاج اعتماداً</span></td><td>أسعار الباقات من الدراسة؛ أسعار الخدمات الفردية مقترحة وتحتاج اعتمادك.</td></tr>
 <tr><td>الأدلة العملية (guides.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>10 أدلة كاملة.</td></tr>
 <tr><td>الأدوات (tools.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>5 أدوات تفاعلية تعمل في المتصفح.</td></tr>
-<tr><td>الأسئلة الشائعة (faq.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>24 سؤالاً وجواباً + بيانات منظمة FAQPage.</td></tr>
+<tr><td>الأسئلة الشائعة (faq.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>أُعيدت كتابتها بالإنجليزية الطبية (24 سؤالاً) مع خلاصة عربية + بيانات منظمة FAQPage بالإنجليزية — ديسمبر 2026.</td></tr>
 <tr><td>مسرد المصطلحات (glossary.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>30 مصطلحاً مع بحث فوري.</td></tr>
+<tr><td>البوت والمكتبة (bot.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>أوامر البوت الحقيقية فقط + ما لا يفعله + 3 مداخل — ديسمبر 2026.</td></tr>
+<tr><td>مكتبة المواد (library.html)</td><td>صفحة</td><td><span class="status-pill status-acc">يحتاج اعتماداً</span></td><td>31 موديولاً من دليل قصر العيني 2021-2022 — مسودة تنتظر اعتمادك؛ والبرنامج الوسيط للبوت لم يُثبَّت بعد.</td></tr>
+<tr><td>من نحن (about.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>قصة المنصة منذ 2021 + ما نفعله وما لا نفعله + أدوار المرشدين.</td></tr>
+<tr><td>قنواتنا (channels.html)</td><td>صفحة</td><td><span class="status-pill status-acc">يحتاج تأكيداً</span></td><td>روابط القناة الرئيسية والدفعات تُؤخذ من البوت فقط. يوتيوب: لم يُتحقق من رابط رسمي — لا تنشر رابطاً حتى تؤكده.</td></tr>
+<tr><td>النسخة الإنجليزية (en/index.html + en/faq.html)</td><td>صفحتان</td><td><span class="status-pill status-new">جاهز</span></td><td>إنجليزية حقيقية مكتوبة، لا ترجمة آلية — باقي الصفحات بالعربية مع مبدّل لغة في الهيدر.</td></tr>
 <tr><td>لوحة المالك (admin.html)</td><td>صفحة</td><td><span class="status-pill status-new">جاهز</span></td><td>محلية فقط — لا تظهر في خريطة الموقع ولا في محركات البحث.</td></tr>
 <tr><td>باقة القبول $300–600</td><td>خدمة</td><td><span class="status-pill status-new">جاهز</span></td><td>السعر من دراسة الجدوى.</td></tr>
 <tr><td>باقة مسار دولة واحدة $400–900</td><td>خدمة</td><td><span class="status-pill status-new">جاهز</span></td><td>السعر من دراسة الجدوى.</td></tr>
@@ -97,7 +104,7 @@
 <tr><td>المرشدون (أدوار بلا أسماء)</td><td>قسم</td><td><span class="status-pill status-acc">يحتاج بيانات حقيقية</span></td><td>أضف أسماء المرشدين الحقيقيين بموافقتهم فقط — لا تنشر أسماء دون موافقة.</td></tr>
 <tr><td>قصص الرحلة (3 قصص)</td><td>قسم</td><td><span class="status-pill status-acc">يحتاج بيانات حقيقية</span></td><td>القصص الحالية توضيحية وموسومة بذلك — استبدلها بقصص حقيقية بموافقة أصحابها عند توفرها.</td></tr>
 <tr><td>تفاصيل الدفع الحقيقية</td><td>بيانات</td><td><span class="status-pill status-rej">غير مكتمل</span></td><td>أضف وسيلة الدفع المعتمدة (تحويل بنكي/محفظة/غيرها) — تُرسل للعميل عبر تيليجرام فقط، ولا تُنشر في الموقع.</td></tr>
-<tr><td>روابط قنوات تيليجرام والدفعات</td><td>روابط</td><td><span class="status-pill status-acc">يحتاج تأكيداً</span></td><td>البوت موجود (Medical_194_bot). أكّد روابط القناة الرئيسية وقنوات الدفعات 196–200 قبل ربطها علناً.</td></tr>
+<tr><td>روابط قنوات تيليجرام والدفعات</td><td>روابط</td><td><span class="status-pill status-acc">يحتاج تأكيداً</span></td><td>البوت موجود (Medical_194_bot). أكّد روابط القناة الرئيسية وقنوات الدفعات 196–200 قبل ربطها علناً. يوتيوب: لم يُتحقق من أي رابط رسمي — أرسل الرابط الصحيح إن وجد.</td></tr>
 </tbody>
 </table></div>
 
@@ -107,8 +114,8 @@
 <div class="section-head" style="margin-top:36px"><h2>نسخة احتياطية ومسح البيانات</h2></div>
 <div class="btn-row">
 <button class="btn" onclick="exportJSON()"> تصدير نسخة احتياطية (JSON) لكل البيانات المحلية</button>
-<button class="btn ghost" onclick="clearAllData()">حذف مسح كل البيانات المحلية لهذا الموقع</button>
-<button class="btn ghost" onclick="lock()">قفل قفل اللوحة</button>
+<button class="btn ghost" onclick="clearAllData()">مسح كل البيانات المحلية لهذا الموقع</button>
+<button class="btn ghost" onclick="lock()">قفل اللوحة</button>
 </div>
 <p class="note" style="margin-top:12px">تذكير: هذه البيانات موجودة على جهازك فقط. إن فتحت الموقع من جهاز آخر فلن تجدها — صدّر نسخة JSON احتياطية دورياً إن أردت الاحتفاظ بها.</p>
 </div>
@@ -117,10 +124,10 @@
 </main>
 
 <footer><div class="container"><div class="grid">
-<div><h4>Future Doctors</h4><p>منصة خدمية ترافق طالب الطب والطبيب من قبل دخول الكلية حتى الزمالة والعمل في الخارج. مجتمع طبي عربي منذ 2021.</p></div>
-<div><h4>المسارات</h4><p><a href="pathways.html">بريطانيا</a> • <a href="pathways.html">ألمانيا</a> • <a href="pathways.html">أمريكا</a> • <a href="pathways.html">السعودية والخليج</a> • <a href="pathways.html">أيرلندا</a> • <a href="pathways.html">كندا</a> • <a href="pathways.html">أستراليا</a></p></div>
-<div><h4>المنصة</h4><p><a href="services.html">الخدمات والأسعار</a><br><a href="guides.html">الأدلة العملية</a><br><a href="glossary.html">مسرد المصطلحات</a><br><a href="tools.html">الأدوات المجانية</a><br><a href="faq.html">الأسئلة الشائعة</a><br><a href="courses.html">الكورسات التعليمية</a><br><a href="advertise.html">أعلن معنا والشراكات</a><br><a href="admin.html">لوحة المالك</a></p></div>
-<div><h4>تواصل</h4><p>بوت تيليجرام: <a href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">Medical_194_bot@</a><br>آخر تحديث للمحتوى: ديسمبر 2026<br>الأسعار والرسوم تقديرية وتتغير — راجع دائماً الموقع الرسمي لكل جهة.</p></div>
+<div><h4>Future Doctors</h4><p>منصة خدمية ترافق طالب الطب والطبيب من قبل دخول الكلية حتى الزمالة والعمل في الخارج. مجتمع طبي عربي منذ 2021.</p><p><a href="about.html">من نحن</a> • <a href="channels.html">قنواتنا</a> • <a href="bot.html">البوت والمكتبة</a></p></div>
+<div><h4>أقسام الموقع</h4><p><a href="index.html">الرئيسية</a><br><a href="about.html">من نحن</a><br><a href="pathways.html">المسارات والدول</a><br><a href="library.html">مكتبة المواد</a><br><a href="bot.html">البوت</a><br><a href="channels.html">القنوات</a><br><a href="tools.html">الأدوات المجانية</a><br><a href="guides.html">الأدلة العملية</a><br><a href="glossary.html">مسرد المصطلحات</a><br><a href="courses.html">الكورسات التعليمية</a><br><a href="faq.html">الأسئلة الشائعة</a><br><a href="services.html">الخدمات والأسعار</a><br><a href="advertise.html">أعلن معنا والشراكات</a><br><a href="admin.html">لوحة المالك</a></p></div>
+<div><h4>المسارات</h4><p><a href="pathways.html#uk">بريطانيا</a> • <a href="pathways.html#germany">ألمانيا</a> • <a href="pathways.html#usa">أمريكا</a> • <a href="pathways.html#saudi">السعودية والخليج</a> • <a href="pathways.html#ireland">أيرلندا</a> • <a href="pathways.html#canada">كندا</a> • <a href="pathways.html#australia">أستراليا</a></p><p><a href="en/index.html" lang="en">English version</a></p></div>
+<div><h4>تواصل</h4><p>بوت تيليجرام: <a href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">@Medical_194_bot</a><br>قنواتنا ومجموعات الدفعات: <a href="channels.html">صفحة القنوات</a><br>آخر تحديث للمحتوى: ديسمبر 2026<br>الأسعار والرسوم تقديرية وتتغير — راجع دائماً الموقع الرسمي لكل جهة.</p></div>
 </div><div class="copyright">© 2026 Future Doctors — أطباء المستقبل. المنصة ليست وكيلاً رسمياً لأي جامعة أو جهة توظيف، ولا تعد بنتائج مضمونة. حماية البيانات وفق القانون المصري رقم 151 لسنة 2020.</div></div></footer>
 <script src="app.js"></script>
 <script>
@@ -142,6 +149,9 @@ var OWNER_TASKS = [
   'إضافة تفاصيل الدفع الحقيقية (وسيلة الدفع المعتمدة) — تُرسل عبر تيليجرام فقط',
   'إضافة أسماء المرشدين الحقيقيين بموافقتهم',
   'تأكيد روابط قناة تيليجرام الرئيسية وقنوات الدفعات 196–200',
+  'اعتماد قائمة موديولات مكتبة المواد (دليل 2021-2022) أو تصحيح أسمائها وترتيبها حسب قنواتك الحالية',
+  'تأكيد رابط قناة يوتيوب الرسمية إن وجد — أو تركه عن طريق البوت',
+  'تثبيت البرنامج الوسيط للبوت على كمبيوتر المكتبة وربط القنوات (قناة اختبار خاصة أولاً)' ,
   'مراجعة سياسة الاسترداد المعلنة وتأكيدها',
   'تحديث رسوم PLAB وUSMLE من المواقع الرسمية قبل كل موسم تقديم',
   'إضافة رقم تواصل أو بريد إلكتروني للمنصة إن وجد',

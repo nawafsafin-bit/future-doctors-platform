@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
+  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/about.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/pathways.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
-  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/services.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
-  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/guides.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/library.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/bot.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/channels.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
   <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/tools.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
-  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/faq.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
-  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/glossary.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/courses.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/guides.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/glossary.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/services.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/faq.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/advertise.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/en/index.html</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://nawafsafin-bit.github.io/future-doctors-platform/en/faq.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 </urlset>

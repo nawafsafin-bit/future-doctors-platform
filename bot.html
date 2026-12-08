@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البوت والمكتبة | Future Doctors — أطباء المستقبل</title>
+<meta name="description" content="بوت Future Doctors على تيليجرام: ابحث في المواد الطبية المرتبة حسب موديولات قصر العيني، واعرض قائمة الموديولات، واسأل الفريق — وما الذي لا يفعله البوت أبداً.">
+<meta property="og:title" content="البوت والمكتبة | Future Doctors">
+<meta property="og:description" content="بوت Future Doctors على تيليجرام: ابحث في المواد الطبية المرتبة حسب موديولات قصر العيني، واعرض قائمة الموديولات، واسأل الفريق — وما الذي لا يفعله البوت أبداً.">
+<link rel="canonical" href="https://nawafsafin-bit.github.io/future-doctors-platform/bot.html">
+<meta name="theme-color" content="#0E2A47">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><nav class="nav container">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="40" height="40" role="img" aria-label="Future Doctors"><rect width="64" height="64" rx="12" fill="#0E2A47"/><polyline points="10,36 22,36 27,22 34,48 39,30 45,36 54,36" fill="none" stroke="#7FE0D8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="58" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">FD</text></svg></span><span class="brand-text">Future Doctors<small>أطباء المستقبل • من قبل الطب إلى الزمالة</small></span></a>
+<button class="menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="فتح القائمة">القائمة</button>
+<div class="nav-links">
+<a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="pathways.html">المسارات</a><a href="library.html">المكتبة</a><a href="bot.html" class="active">البوت</a><a href="channels.html">القنوات</a><a href="tools.html">الأدوات</a><a href="courses.html">الكورسات</a><a href="guides.html">الأدلة</a><a href="services.html">الخدمات والأسعار</a><a href="faq.html">الأسئلة الشائعة</a><a href="advertise.html">أعلن معنا</a>
+<a class="lang-switch" href="en/index.html" lang="en">English</a><a class="nav-cta" href="bot.html">البوت والمكتبة</a>
+</div></nav></header>
+<main>
+<section class="hero"><div class="container">
+<span class="eyebrow">بوت تيليجرام — Medical_194_bot@</span>
+<h1>البوت: مكتبتك الطبية في تيليجرام</h1>
+<p class="lead">البوت هو نقطة الدخول إلى كل شيء في المنصة: المواد الدراسية المرتبة حسب منهج قصر العيني، وقنوات المجتمع ومجموعات الدفعات، والحجز والاستفسار عن الخدمات. هذه الصفحة تشرح ما يفعله البوت فعلاً، وما لا يفعله، وكيف تستخدمه خطوة بخطوة — بلا وعود زائدة.</p>
+<div class="btn-row">
+<a class="btn light" href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">افتح البوت على تيليجرام</a>
+<a class="btn" href="library.html">تصفح مكتبة المواد</a>
+</div>
+</div></section>
+
+<section><div class="container">
+<div class="callout"><strong>ملاحظة عن الحالة الحالية — اقرأها قبل أن تستخدم الأوامر:</strong> البوت الحالي <a href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">@Medical_194_bot</a> يعمل اليوم كقناة تواصل مع الفريق والمجتمع، وفيه أكثر من 60 ألف مستخدم نشط. أما أوامر البحث بالموديولات (<span dir="ltr">/search</span> و<span dir="ltr">/modules</span> و<span dir="ltr">/stats</span>) فهي جزء من البرنامج الوسيط الجاهز للمكتبة، الذي يعمل على كمبيوتر المكتبة بعد تثبيته وربط القنوات — ولم يُثبَّت بعد. فاستخدم الأوامر أدناه كما هي موصوفة، وإن لم يستجب البوت لأمر منها فهذا يعني أن البرنامج الوسيط لم يُثبَّت بعد، وليس خطأ منك.</div>
+
+<div class="section-head"><span class="eyebrow">ثلاث طرق للدخول</span><h2>اختر ما تريده — والبوت يوصلك إليه</h2></div>
+<div class="grid g3">
+<div class="card"><h3>1 — ابحث عن مادة دراسية</h3><p>اكتب <span dir="ltr">/search</span> ثم كلمة من اسم الموديول أو الموضوع، مثل <span dir="ltr">/search تشريح</span>. يبحث البوت في المنشورات المحفوظة من القنوات ويرجع حتى 5 نتائج، مع اسم الموديول الذي صُنّف فيه كل منشور.</p><p><a href="library.html">قائمة الموديولات الـ31 <span class="arr" aria-hidden="true"></span></a></p></div>
+<div class="card"><h3>2 — اسأل سؤالاً طبياً أو عن خدمة</h3><p>أرسل رسالتك مباشرة في المحادثة الخاصة مع البوت. البوت نفسه لا يرد تلقائياً على الرسائل الحرة — رسالتك تصل إلى فريق المنصة، ويرد عليك مرشد خلال أيام عمل قليلة. للأسئلة المتكررة، راجع <a href="faq.html">الأسئلة الشائعة</a> أولاً.</p></div>
+<div class="card"><h3>3 — انضم لمجتمع دفعتك</h3><p>من البوت تصلك روابط القناة الرئيسية ومجموعات الدفعات 196–200 ومجموعة دفعتك. المجتمع قائم منذ 2021، وفيه طلاب طب وأطباء من مختلف الدول العربية.</p><p><a href="channels.html">كل القنوات والمجموعات <span class="arr" aria-hidden="true"></span></a></p></div>
+</div>
+</div></section>
+
+<section class="alt"><div class="container">
+<div class="section-head"><span class="eyebrow">الأوامر</span><h2>ماذا تكتب للبوت؟</h2><p>الأوامر التالية تعمل في المحادثة الخاصة مع البوت. اكتبها كما هي، مع مسافة بعد الأمر عند الحاجة.</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th>الأمر</th><th>ماذا يفعل</th><th>مثال</th></tr></thead>
+<tbody>
+<tr><td><span dir="ltr"><strong>/start</strong></span></td><td>رسالة ترحيب وقائمة مختصرة بالأوامر المتاحة</td><td><span dir="ltr">/start</span></td></tr>
+<tr><td><span dir="ltr"><strong>/help</strong></span></td><td>قائمة الأوامر وكيف تستخدمها</td><td><span dir="ltr">/help</span></td></tr>
+<tr><td><span dir="ltr"><strong>/search</strong></span></td><td>يبحث في المنشورات المحفوظة من القنوات عن الكلمة التي تكتبها، ويرجع حتى 5 نتائج مع موديول كل نتيجة. إن لم يجد شيئاً يقول لك ذلك صراحة</td><td><span dir="ltr">/search قلب</span></td></tr>
+<tr><td><span dir="ltr"><strong>/modules</strong></span></td><td>يعرض قائمة الموديولات الـ31 من منهج جامعة القاهرة (قصر العيني) بالترتيب</td><td><span dir="ltr">/modules</span></td></tr>
+<tr><td><span dir="ltr"><strong>/stats</strong></span></td><td>يعرض عدد المنشورات المحفوظة حتى الآن، وعدد القنوات المرتبطة، ويؤكد أن الوضع قراءة وتنظيم فقط</td><td><span dir="ltr">/stats</span></td></tr>
+</tbody>
+</table></div>
+<p class="note">أي رسالة أخرى في الخاص لا يرد عليها البوت تلقائياً — تُترك لفريق المنصة ليرد عليها بنفسه.</p>
+</div></section>
+
+<section><div class="container">
+<div class="section-head"><span class="eyebrow">خطوة بخطوة</span><h2>كيف تستخدم البوت في دقيقة واحدة</h2></div>
+<ol style="line-height:2.1">
+<li><strong>افتح البوت:</strong> اضغط زر «افتح البوت على تيليجرام» أعلاه، أو ابحث في تيليجرام عن <a href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">@Medical_194_bot</a>.</li>
+<li><strong>ابدأ:</strong> اضغط «Start» أو اكتب <span dir="ltr">/start</span> — ستصلك رسالة الترحيب وقائمة الأوامر.</li>
+<li><strong>اعرض الموديولات:</strong> اكتب <span dir="ltr">/modules</span> لترى ترتيب المواد حسب سنوات الدراسة.</li>
+<li><strong>ابحث:</strong> اكتب <span dir="ltr">/search</span> ثم كلمة من الموضوع الذي تريده، مثل <span dir="ltr">/search باطنة</span> أو <span dir="ltr">/search ECG</span>.</li>
+<li><strong>للحجز أو سؤال عن خدمة:</strong> اكتب رسالتك كاملة في المحادثة (اسم الخدمة وسؤالك)، وسيرد عليك الفريق. ولا تدفع لأي حساب أو شخص يدّعي أنه من المنصة خارج هذا البوت.</li>
+</ol>
+</div></section>
+
+<section class="alt"><div class="container">
+<div class="section-head"><span class="eyebrow">حدود واضحة</span><h2>ما الذي لا يفعله البوت أبداً</h2><p>هذه الحدود مقصودة، وهي تحمي القنوات والمحتوى المنظم فيها منذ سنوات.</p></div>
+<div class="grid g2">
+<div class="card"><h3>لا ينشر ولا يعدّل ولا يحذف</h3><p>البوت لا ينشر في أي قناة، ولا يعدّل أي منشور، ولا يمسح أي رسالة. لا يوجد في برنامجه أي استدعاء للنشر أو التعديل أو الحذف في القنوات — هو يقرأ وينظّم فقط.</p></div>
+<div class="card"><h3>قراءة وتنظيم فقط — أولاً</h3><p>الوضع الافتراضي للبرنامج الوسيط هو «قراءة وتنظيم فقط». أي نشر مستقبلي — إن حدث — يحتاج تعديلاً صريحاً من المالك، ولن يتم بصمت.</p></div>
+<div class="card"><h3>قناة اختبار خاصة أولاً</h3><p>قبل ربط أي قناة حقيقية، يُجرَّب البوت على قناة خاصة للاختبار، وتُحفظ نسخة احتياطية من القنوات أولاً. القنوات الحالية لا تُمسّ قبل اكتمال الاختبار.</p></div>
+<div class="card"><h3>التصنيف تقريبي ويحتاج مراجعة بشرية</h3><p>يُصنَّف كل منشور تحت موديول حسب أول كلمة مفتاحية تطابقه، فالتصنيف تقريبي وقد يخطئ — والفهرس يُراجَع بشرياً. البوت لا يغيّر محتوى المنشورات ولا ترتيب القنوات.</p></div>
+</div>
+</div></section>
+
+<section><div class="container">
+<div class="section-head"><h2>كيف يعمل التنظيم خلف الكواليس؟</h2></div>
+<p>عندما يُثبَّت البرنامج الوسيط على كمبيوتر المكتبة ويُربط بالقنوات (والبوت أدمن فيها)، يحفظ كل منشور جديد في ملف محلي (<span dir="ltr">data/posts.jsonl</span>) — نسخة محفوظة لا تُمسح — ويصنّفه تحت موديول من منهج قصر العيني حسب كلمات مفتاحية، ثم يبني فهرساً (<span dir="ltr">data/index.md</span>) مجمّعاً حسب الموديول. المادة نفسها تبقى في قنوات تيليجرام؛ والبوت والموقع يعرضان الفهرس والبحث فقط. لا يُرسل أي محتوى إلى خادم خارجي.</p>
+<p class="source-line">الحالة: البرنامج الوسيط مجهّز محلياً ولم يُثبَّت بعد على كمبيوتر المكتبة، ولم تُربط به قنوات بعد. آخر تحديث لهذه الصفحة: ديسمبر 2026.</p>
+<div class="btn-row"><a class="btn" href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">افتح البوت على تيليجرام</a><a class="btn ghost" href="library.html">تصفح مكتبة المواد</a><a class="btn ghost" href="channels.html">قنواتنا ومجموعاتنا</a></div>
+</div></section>
+</main>
+<footer><div class="container"><div class="grid">
+<div><h4>Future Doctors</h4><p>منصة خدمية ترافق طالب الطب والطبيب من قبل دخول الكلية حتى الزمالة والعمل في الخارج. مجتمع طبي عربي منذ 2021.</p><p><a href="about.html">من نحن</a> • <a href="channels.html">قنواتنا</a> • <a href="bot.html">البوت والمكتبة</a></p></div>
+<div><h4>أقسام الموقع</h4><p><a href="index.html">الرئيسية</a><br><a href="about.html">من نحن</a><br><a href="pathways.html">المسارات والدول</a><br><a href="library.html">مكتبة المواد</a><br><a href="bot.html">البوت</a><br><a href="channels.html">القنوات</a><br><a href="tools.html">الأدوات المجانية</a><br><a href="guides.html">الأدلة العملية</a><br><a href="glossary.html">مسرد المصطلحات</a><br><a href="courses.html">الكورسات التعليمية</a><br><a href="faq.html">الأسئلة الشائعة</a><br><a href="services.html">الخدمات والأسعار</a><br><a href="advertise.html">أعلن معنا والشراكات</a><br><a href="admin.html">لوحة المالك</a></p></div>
+<div><h4>المسارات</h4><p><a href="pathways.html#uk">بريطانيا</a> • <a href="pathways.html#germany">ألمانيا</a> • <a href="pathways.html#usa">أمريكا</a> • <a href="pathways.html#saudi">السعودية والخليج</a> • <a href="pathways.html#ireland">أيرلندا</a> • <a href="pathways.html#canada">كندا</a> • <a href="pathways.html#australia">أستراليا</a></p><p><a href="en/index.html" lang="en">English version</a></p></div>
+<div><h4>تواصل</h4><p>بوت تيليجرام: <a href="https://t.me/Medical_194_bot" target="_blank" rel="noopener">@Medical_194_bot</a><br>قنواتنا ومجموعات الدفعات: <a href="channels.html">صفحة القنوات</a><br>آخر تحديث للمحتوى: ديسمبر 2026<br>الأسعار والرسوم تقديرية وتتغير — راجع دائماً الموقع الرسمي لكل جهة.</p></div>
+</div><div class="copyright">© 2026 Future Doctors — أطباء المستقبل. المنصة ليست وكيلاً رسمياً لأي جامعة أو جهة توظيف، ولا تعد بنتائج مضمونة. حماية البيانات وفق القانون المصري رقم 151 لسنة 2020.</div></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
