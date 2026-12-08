@@ -200,3 +200,13 @@ blockquote.editorial cite{display:block;font-size:.88rem;color:var(--muted);marg
 html,body{overflow-x:clip}
 @media(max-width:560px){.brand small{display:none}.brand{font-size:1.05rem}}
 @media(max-width:860px){.nav-links{max-height:calc(100vh - 64px);overflow-y:auto}}
+
+/* v5 — breathing room: fewer cards crammed at the top, clearer hierarchy */
+section{padding:64px 0}
+.hero{padding:64px 0 72px}
+.card{padding:24px}
+.section-head{margin-bottom:28px}
+.hero .search-box{max-width:640px}
+.hero .search-box input{background:#fff}
+.checklist li{margin-bottom:10px}
+@media(max-width:560px){section{padding:44px 0}.card{padding:18px}}
