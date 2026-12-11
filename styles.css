@@ -27,11 +27,13 @@ img,svg{max-width:100%}
 
 /* Header */
 header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-.nav{display:flex;align-items:center;gap:14px;padding:10px 16px;max-width:1120px;margin:0 auto}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 16px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-family:"Cairo";font-weight:800;color:var(--navy);font-size:1.2rem}
 .brand-mark{display:inline-flex;flex:none}.brand-mark svg{display:block;border-radius:12px}
 .brand small{display:block;font-size:.72rem;color:var(--muted);font-weight:400;line-height:1.2}
-.nav-links{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap}
+.brand-text{white-space:nowrap}
+.brand-text small{white-space:normal}
+.nav-links{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap;justify-content:flex-end}
 .nav-links a{padding:8px 11px;border-radius:10px;color:#2c4258;font-weight:600;font-size:.95rem}
 .nav-links a:hover,.nav-links a.active{background:var(--mint);color:var(--navy);text-decoration:none}
 .nav-cta{background:var(--teal);color:#fff!important;font-weight:700}
