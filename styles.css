@@ -38,10 +38,15 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);bo
 .nav-cta:hover{background:var(--teal-dark)}
 .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:1.1rem;cursor:pointer;margin-inline-start:auto}
 @media(max-width:860px){
-  .menu-btn{display:block}
-  .nav-links{display:none;flex-direction:column;width:100%;padding-bottom:10px}
+  .nav{flex-wrap:wrap;row-gap:0}
+  .brand{flex:1 1 auto;min-width:0}
+  .menu-btn{display:block;order:2;flex:none}
+  /* v6 — القائمة المنسدلة تأخذ صفاً كاملاً تحت الشعار بدل أن تزاحمه */
+  .nav-links{display:none;flex-direction:column;flex:1 0 100%;order:3;width:100%;margin-inline-start:0;margin-top:8px;padding:6px 0 10px;border-top:1px solid var(--line)}
   .nav-links.open{display:flex}
-  .nav-links a{padding:10px 6px}
+  .nav-links a{padding:11px 8px;border-radius:10px}
+  .nav-links .lang-switch{text-align:center;margin-top:6px}
+  .nav-links .nav-cta{text-align:center;margin-top:6px}
 }
 
 /* Hero */
@@ -100,9 +105,13 @@ section.alt{background:#fff}
 /* Tables */
 table{width:100%;border-collapse:collapse;font-size:.95rem;background:#fff}
 th,td{border:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top}
-th{background:var(--navy);color:#fff;font-family:"Cairo"}
+th{background:var(--navy);color:#fff;font-family:"Cairo";font-weight:600}
 tr:nth-child(even) td{background:#f4f9f9}
-.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius);border:1px solid var(--line)}
+/* v6 — الجداول العريضة تُمرَّر أفقياً على الهاتف بدل أن تُضغط في أعمدة غير مقروءة */
+.table-wrap table{min-width:640px}
+.table-wrap th,.table-wrap td{min-width:96px}
+@media(max-width:700px){.table-wrap{box-shadow:inset 0 0 10px rgba(14,42,71,.10)}}
 
 /* Pricing */
 .price{font-family:"Cairo";font-size:1.6rem;font-weight:800;color:var(--navy)}
@@ -115,7 +124,7 @@ tr:nth-child(even) td{background:#f4f9f9}
 
 /* Forms & tools */
 label{display:block;font-weight:700;margin:12px 0 4px;color:var(--navy)}
-input[type=text],input[type=number],select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+input[type=text],input[type=search],input[type=number],select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:1rem;background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);border-color:var(--teal)}
 .check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff;cursor:pointer}
 .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--teal)}
@@ -189,8 +198,9 @@ blockquote.editorial cite{display:block;font-size:.88rem;color:var(--muted);marg
 .chev{display:inline-block;width:9px;height:9px;border-inline-end:2px solid var(--teal-dark);border-bottom:2px solid var(--teal-dark);transform:rotate(45deg);transition:transform .2s;flex:none}
 .phase.open .chev{transform:rotate(225deg)}
 .arr{display:inline-block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:8px solid currentColor;vertical-align:middle}
-.search-box{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.search-box input{flex:1;min-width:220px}
+.search-box{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:16px}
+.search-box label{margin:0;color:#dbe9f2;font-weight:600}
+.search-box input{flex:1;min-width:0;width:100%}
 .search-results{margin-top:12px}
 .search-results a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;color:var(--navy);font-weight:700}
 .search-results a small{display:block;color:var(--muted);font-weight:400}
@@ -198,6 +208,19 @@ blockquote.editorial cite{display:block;font-size:.88rem;color:var(--muted);marg
 .gloss{border-inline-start:3px solid var(--aqua);background:var(--mint);padding:10px 14px;border-radius:8px}
 .en-text{direction:ltr;text-align:left}
 html,body{overflow-x:clip}
+
+/* v6 — أساسيات الوصول: تجاوز للرابط الرئيسي، وحلقة تركيز واضحة، وتقليل الحركة */
+.skip-link{position:absolute;inset-inline-start:-9999px;top:0;z-index:200;background:var(--navy);color:#fff;padding:12px 18px;border-radius:0 0 12px 0;font-weight:700}
+.skip-link:focus{inset-inline-start:0;color:#fff;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,.tab-btn:focus-visible,.quiz-opt:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+main{display:block}
+/* v6 — سطر مساعدة داخل الهيرو (كان بلا نمط فيظهر بلون غير مقروء على الكحلي) */
+.hint{font-size:.92rem;color:#bcd2e0;margin-top:12px}
+.hint a{color:#a8d8d2}
+/* v6 — حالة «جاهز» في لوحة المالك كانت بلا نمط */
+.status-ok{background:#e7f6ec;color:var(--ok)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media(max-width:560px){.brand small{display:none}.brand{font-size:1.05rem}}
 @media(max-width:860px){.nav-links{max-height:calc(100vh - 64px);overflow-y:auto}}
 
