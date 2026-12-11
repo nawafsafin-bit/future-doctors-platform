@@ -189,6 +189,8 @@
     if (!input) return;
     var out = document.getElementById('site-search-results');
     if (!out) return;
+    /* بيانات البحث تُخزَّن بمسارات من جذر الموقع، وصفحة en/ تحتاج بادئة ../ */
+    var root = input.getAttribute('data-root') || '';
     input.addEventListener('input', function () {
       var q = input.value.trim();
       if (q.length < 2) { out.innerHTML = ''; return; }
@@ -198,8 +200,39 @@
         return;
       }
       out.innerHTML = hits.map(function (e) {
-        return '<a href="' + e.u + '">' + e.t + '<small>' + e.d + '</small></a>';
+        return '<a href="' + root + e.u + '">' + e.t + '<small>' + e.d + '</small></a>';
       }).join('');
     });
+  });
+
+  /* قائمة الهاتف: فتح/إغلاق مع حالات واضحة لقارئ الشاشة، وإغلاق بمفتاح Escape أو بالنقر خارجها */
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.querySelector('.menu-btn');
+    var links = document.querySelector('.nav-links');
+    if (!btn || !links) return;
+    if (!links.id) links.id = 'site-nav-links';
+    btn.setAttribute('aria-controls', links.id);
+    btn.setAttribute('aria-expanded', 'false');
+    function setOpen(open) {
+      links.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      setOpen(!links.classList.contains('open'));
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && links.classList.contains('open')) { setOpen(false); btn.focus(); }
+    });
+    document.addEventListener('click', function (ev) {
+      if (!links.classList.contains('open')) return;
+      if (links.contains(ev.target) || btn.contains(ev.target)) return;
+      setOpen(false);
+    });
+    links.addEventListener('click', function (ev) {
+      if (ev.target.closest('a')) setOpen(false);
+    });
+    var mq = window.matchMedia('(min-width:861px)');
+    (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function () { setOpen(false); });
   });
 })();
